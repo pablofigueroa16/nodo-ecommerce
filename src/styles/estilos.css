@@ -116,10 +116,10 @@ h3 {
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
   flex-wrap: wrap;
   width: calc(100% - 32px);
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 16px auto 0;
   padding: 12px 22px;
   background-color: var(--superficie-vidrio);
@@ -162,7 +162,7 @@ h3 {
 
 .navbar nav a {
   display: block;
-  padding: 7px 13px;
+  padding: 7px 11px;
   border-radius: var(--radio-sm);
   color: var(--texto-suave);
   text-decoration: none;
@@ -295,6 +295,12 @@ h3 {
 }
 
 .saludo strong {
+  display: inline-block;
+  max-width: 12ch; /* un nombre muy largo se corta con "…" para no romper el navbar */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
   color: var(--texto);
   font-weight: 600;
 }
@@ -1226,7 +1232,7 @@ main h1:focus {
 
 /* ===== Responsive ===== */
 
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   /* En celular el botón de tema queda en la primera fila, junto a la hamburguesa */
   .btn-tema {
     order: 0;

@@ -340,8 +340,8 @@ categoría: notebook ultradelgada, webcam, auriculares in-ear y procesador. El
 catálogo de `data/productos.json` quedó con 20 productos. Como el navbar, el
 footer y el home se arman desde el array de `src/js/data/paginas.js`, alcanzó
 con agregar la página ahí: los links aparecen solos. Con un link más, el menú
-hamburguesa pasó a aparecer desde 1080 px (y después 1120 px, con el botón de
-tema) para que el navbar no se parta en dos filas.
+hamburguesa pasó a aparecer desde 1080 px (después 1120 px con el botón de
+tema y 1180 px con el link a Inicio) para que el navbar no se parta en dos filas.
 
 Con 4 productos por categoría, la grilla pasó a 4 columnas en escritorio
 (`minmax(220px, 1fr)`), el home muestra 4 productos de cada categoría y las 5
@@ -393,6 +393,17 @@ navegador. Si el usuario nunca eligió, se usa el tema de su sistema
   se dibuje la página, para que no se vea un parpadeo del tema claro.
 - El botón tiene `aria-label` y `aria-pressed` para los lectores de pantalla.
 - Con el botón nuevo, el menú hamburguesa aparece desde 1120 px para abajo.
+
+### Link a Inicio en el navbar
+
+En la etapa 3 se sacó "Home" del navbar por una corrección (se volvía con el
+logo). La consigna del IEFI lo pide de nuevo, así que el navbar muestra
+**Inicio** y las 5 categorías (`paginasDelNavbar` en `paginas.js`), con la
+página actual resaltada. El logo sigue llevando al inicio.
+
+Para que todo entre en una fila, el navbar pasó a 1140 px de ancho máximo, con
+un poco menos de separación, y un nombre muy largo en el saludo se corta con
+"…". El menú hamburguesa aparece desde 1180 px para abajo.
 
 ### Validaciones personalizadas
 

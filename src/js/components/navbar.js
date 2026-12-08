@@ -1,4 +1,4 @@
-import { categorias } from "../data/paginas.js";
+import { paginasDelNavbar } from "../data/paginas.js";
 import { rutaDesdeRaiz, rutaDePagina, esPaginaActual } from "../utils/rutas.js";
 import { obtenerUsuario, cerrarSesion } from "../utils/sesion.js";
 import { contarUnidades, vaciarCarrito } from "../utils/carrito.js";
@@ -52,7 +52,7 @@ function crearMarca() {
 }
 
 function crearLinks() {
-  return categorias
+  return paginasDelNavbar
     .map((pagina) => {
       const actual = esPaginaActual(pagina.ruta) ? ' class="activo" aria-current="page"' : "";
       return `<li><a${actual} href="${rutaDesdeRaiz(pagina.ruta)}">${pagina.titulo}</a></li>`;
@@ -98,7 +98,7 @@ function crearNavbarCompleto(usuario) {
       <span></span>
     </label>
 
-    <nav aria-label="Categorías">
+    <nav aria-label="Navegación principal">
       <ul>
         ${crearLinks()}
       </ul>
