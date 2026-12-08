@@ -23,46 +23,49 @@ almacenamiento del navegador.
 
 ## Estructura del proyecto
 
+Desde el examen final (IEFI) el proyecto usa **Astro** para armar las páginas y
+**Tailwind CSS** como framework de estilos. Todo el comportamiento sigue en
+JavaScript nativo: el navbar, el footer y las cards se inyectan en el navegador
+desde `src/js/`.
+
 ```
 nodo-ecommerce/
-├── index.html              Página de inicio (home)
-├── pages/
-│   ├── login.html          Formulario de inicio de sesión
-│   ├── registro.html       Formulario de registro de usuario
-│   ├── notebooks.html      Categoría: Notebooks
-│   ├── perifericos.html    Categoría: Periféricos
-│   ├── audio.html          Categoría: Audio
-│   ├── componentes.html    Categoría: Componentes
-│   └── carrito.html        Carrito de compras
-├── data/
-│   └── productos.json      Catálogo de productos (fuente de datos)
-├── img/                    Logo (SVG) y fotos de productos (WebP, Unsplash)
-├── css/
-│   └── estilos.css         Hoja de estilos general
-├── js/
-│   ├── main.js             Navbar y footer de todas las páginas
-│   ├── home.js             Productos de cada categoría en el home
-│   ├── categoria.js        Cards de la página de cada categoría
-│   ├── carrito.js          Página del carrito
-│   ├── login.js            Inicio de sesión
-│   ├── registro.js         Registro de usuario
+├── astro.config.mjs        Configuración de Astro (salida .html, base de GitHub Pages)
+├── package.json            Dependencias (pnpm): astro, tailwindcss
+├── public/                 Archivos que se copian tal cual al sitio
 │   ├── data/
-│   │   └── paginas.js      Array de páginas (títulos, rutas y tipo)
-│   ├── services/
-│   │   └── productos.js    fetch del catálogo JSON
-│   ├── components/
-│   │   ├── navbar.js       Componente navbar
-│   │   ├── footer.js       Componente footer
-│   │   ├── card.js         Componente card de producto
-│   │   ├── aviso.js        Mensaje temporal ("Agregaste… al carrito")
-│   │   └── estado.js       Mensaje de carga o de error
-│   └── utils/
-│       ├── rutas.js        Rutas relativas según la carpeta de la página
-│       ├── sesion.js       Usuario logueado (sessionStorage)
-│       ├── usuarios.js     Usuarios registrados (localStorage)
-│       ├── carrito.js      Carrito de compras (localStorage)
-│       └── formato.js      Formato de precios
-├── ENTREGA.md              Documento de la entrega final
+│   │   └── productos.json  Catálogo de productos (fuente de datos del fetch)
+│   └── img/                Logo (SVG) y fotos de productos (WebP, Unsplash)
+├── src/
+│   ├── layouts/
+│   │   └── Base.astro      <head>, navbar, main y footer comunes a todas las páginas
+│   ├── pages/
+│   │   ├── index.astro     Página de inicio (home)        → index.html
+│   │   └── pages/
+│   │       ├── login.astro       Inicio de sesión          → pages/login.html
+│   │       ├── registro.astro    Registro de usuario       → pages/registro.html
+│   │       ├── notebooks.astro   Categoría: Notebooks
+│   │       ├── perifericos.astro Categoría: Periféricos
+│   │       ├── audio.astro       Categoría: Audio
+│   │       ├── componentes.astro Categoría: Componentes
+│   │       └── carrito.astro     Carrito de compras
+│   ├── styles/
+│   │   ├── global.css      Tailwind + colores de Nodo como clases de Tailwind
+│   │   └── estilos.css     Estilos propios (variables, Flexbox, Grid, responsive)
+│   └── js/
+│       ├── main.js         Navbar y footer de todas las páginas
+│       ├── home.js         Productos de cada categoría en el home
+│       ├── categoria.js    Cards de la página de cada categoría
+│       ├── carrito.js      Página del carrito
+│       ├── login.js        Inicio de sesión
+│       ├── registro.js     Registro de usuario
+│       ├── data/paginas.js         Array de páginas (títulos, rutas y tipo)
+│       ├── services/productos.js   fetch del catálogo JSON
+│       ├── components/     navbar, footer, card, aviso y estado
+│       └── utils/          rutas, sesión, usuarios, carrito y formato de precios
+├── .github/workflows/
+│   └── deploy.yml          Compila y publica en GitHub Pages con cada push a main
+├── ENTREGA.md              Documento de la entrega final de la cursada
 └── README.md
 ```
 
@@ -312,26 +315,40 @@ Cada producto que se agrega se guarda en la clave `nodo-carrito`:
 - **El email del registro no pasa por la URL:** el login lo recibe por
   `sessionStorage` para que no quede en el historial.
 
+## Examen final (IEFI): Astro + Tailwind
+
+- **Tailwind CSS 4** como framework de estilos, instalado con pnpm. Los colores
+  de Nodo están cargados en el tema de Tailwind (`bg-acento`,
+  `text-texto-suave`, `border-borde`…), así el framework y los estilos propios
+  usan la misma paleta. El footer está maquetado con clases de Tailwind.
+- **Estilos propios:** `estilos.css` sigue teniendo el Flexbox, el Grid y el
+  responsive del sitio. Tailwind se carga sin su reset para no pisarlos.
+- **Astro** arma las páginas a partir de un layout común y genera HTML estático
+  (`index.html` y `pages/*.html`). No usa componentes de Astro para el
+  contenido dinámico: el navbar, el footer y las cards los inyecta el
+  JavaScript en el navegador, igual que antes.
+- **Deploy:** un workflow de GitHub Actions compila el sitio y lo publica en
+  GitHub Pages con cada push a `main`.
+
 ## Cómo verlo
 
 El sitio está publicado con GitHub Pages en
 https://pablofigueroa16.github.io/nodo-ecommerce/ y se actualiza con cada push
 a `main`.
 
-Para correrlo en tu computadora: como el proyecto usa módulos de JavaScript y
-`fetch`, **no funciona abriendo `index.html` con doble clic**, hace falta un
-servidor local.
+Para correrlo en tu computadora hace falta [Node.js](https://nodejs.org) y
+[pnpm](https://pnpm.io):
 
 ```bash
 git clone https://github.com/pablofigueroa16/nodo-ecommerce.git
 cd nodo-ecommerce
+pnpm install
+pnpm dev
 ```
 
-Abrí la carpeta en VS Code y, con la extensión
-[Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer),
-hacé clic derecho en `index.html` → **Open with Live Server**. Se puede
-navegar sin cuenta; para finalizar una compra, cualquier email y contraseña
-sirven para entrar.
+Después abrí http://localhost:4321/nodo-ecommerce/ en el navegador. Para
+generar la versión final: `pnpm build` (queda en `dist/`) y `pnpm preview` para
+verla.
 
 ## Créditos
 
