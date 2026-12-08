@@ -18,14 +18,25 @@ if (emailRegistrado) {
   formulario.password.focus();
 }
 
-// Si llegó acá por tocar "Agregar al carrito" sin sesión, se le explica por qué.
-const pendiente = verPendiente();
-if (pendiente) {
+// Recuadro con un mensaje arriba del formulario.
+function mostrarNota(texto) {
   const nota = document.createElement("p");
   nota.className = "mb-5 rounded-[10px] border border-acento/20 bg-acento-suave px-4 py-3 text-sm leading-snug text-texto";
   nota.setAttribute("role", "status");
-  nota.textContent = `Iniciá sesión para agregar ${pendiente.producto.nombre} al carrito. Apenas entres, lo sumamos.`;
+  nota.textContent = texto;
   formulario.before(nota);
+}
+
+// Si viene de "Cerrar sesión", se le confirma que salió.
+if (sessionStorage.getItem("nodo-sesion-cerrada")) {
+  sessionStorage.removeItem("nodo-sesion-cerrada");
+  mostrarNota("Cerraste sesión. Podés volver a ingresar cuando quieras o seguir recorriendo la tienda.");
+}
+
+// Si llegó acá por tocar "Agregar al carrito" sin sesión, se le explica por qué.
+const pendiente = verPendiente();
+if (pendiente) {
+  mostrarNota(`Iniciá sesión para agregar ${pendiente.producto.nombre} al carrito. Apenas entres, lo sumamos.`);
 }
 
 // El link a "Registrate" conserva la página de destino.

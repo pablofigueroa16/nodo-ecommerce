@@ -140,7 +140,9 @@ export function renderNavbar(contenedor) {
       // El carrito dura lo que la sesión: al salir, se vacía.
       vaciarCarrito();
       cerrarSesion();
-      window.location.href = rutaDePagina("home");
+      // Al salir se va al login (lo pide la consigna), con un aviso de que se cerró la sesión.
+      sessionStorage.setItem("nodo-sesion-cerrada", "1");
+      window.location.href = rutaDePagina("login");
     });
   }
 

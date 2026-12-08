@@ -405,6 +405,12 @@ Para que todo entre en una fila, el navbar pasó a 1140 px de ancho máximo, con
 un poco menos de separación, y un nombre muy largo en el saludo se corta con
 "…". El menú hamburguesa aparece desde 1180 px para abajo.
 
+### Cerrar sesión lleva al login
+
+Como pide la consigna, "Cerrar sesión" borra el usuario de `sessionStorage`,
+vacía el carrito y redirige al login, que muestra el aviso "Cerraste sesión".
+El aviso aparece una sola vez (si se recarga la página, ya no está).
+
 ### Validaciones personalizadas
 
 Los formularios usan `novalidate` y se validan con JavaScript propio
