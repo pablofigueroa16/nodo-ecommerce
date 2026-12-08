@@ -330,6 +330,37 @@ Cada producto que se agrega se guarda en la clave `nodo-carrito`:
 - **Deploy:** un workflow de GitHub Actions compila el sitio y lo publica en
   GitHub Pages con cada push a `main`.
 
+### Validaciones personalizadas
+
+Los formularios usan `novalidate` y se validan con JavaScript propio
+(`src/js/utils/validaciones.js`). Cada campo tiene su regla y el mensaje de
+error aparece debajo, en rojo, con `aria-invalid` y `aria-describedby` para
+los lectores de pantalla. Se valida al salir del campo, el mensaje se borra
+apenas se corrige y, al enviar, el foco va al primer campo con error.
+
+| Campo | Regla |
+|---|---|
+| Nombre, apellido, localidad | Obligatorio, al menos 2 letras, sin números |
+| DNI | 7 u 8 números, sin puntos |
+| Fecha de nacimiento | No puede ser futura y hay que ser mayor de 18 años |
+| Teléfono | Entre 8 y 13 números (acepta espacios y guiones) |
+| Email | Formato `nombre@dominio.ext` |
+| Dirección | Tiene que incluir calle y número |
+| Código postal | 4 números o CPA (ej. X5000ABC) |
+| Contraseña | Mínimo 8 caracteres, con una letra y un número |
+| Repetir contraseña | Tiene que coincidir con la contraseña |
+
+Además se valida contra los usuarios guardados: el registro no deja repetir
+email ni DNI, y el login avisa si el email no tiene cuenta o si la contraseña
+no es correcta.
+
+### Login simulado con Web Storage
+
+Los usuarios registrados se guardan en `localStorage` (clave `nodo-usuarios`).
+La contraseña no se guarda en texto: se guarda su hash SHA-256
+(`crypto.subtle`) y el login compara el hash de lo que se escribe. Al ingresar,
+el usuario logueado pasa a `sessionStorage` (clave `nodo-usuario`).
+
 ## Cómo verlo
 
 El sitio está publicado con GitHub Pages en

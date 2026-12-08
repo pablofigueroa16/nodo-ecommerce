@@ -30,6 +30,8 @@
   --placeholder: #a3abbd;
   --borde: #e1e5ee;
   --borde-hover: #c9d0de;
+  --error: #c62828;
+  --error-foco: rgba(198, 40, 40, 0.16);
 
   /* ===== Tipografia ===== */
   --fuente-texto: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -1027,6 +1029,63 @@ a.tarjeta:hover .tarjeta-foto img {
   box-shadow: 0 0 0 3px var(--anillo-foco);
 }
 
+/* Registro: caja más ancha, campos agrupados y en dos columnas */
+.caja-form-ancha {
+  max-width: 620px;
+}
+
+.grupo-form {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.grupo-form legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.campos-dobles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo-ayuda {
+  margin: -8px 0 16px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* Validaciones: borde rojo y mensaje debajo del campo con error */
+.campo input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.campo input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px var(--error-foco);
+}
+
+.campo-error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--error);
+}
+
+.campo-error:empty {
+  display: none;
+}
+
 .btn-enviar {
   width: 100%;
   margin-top: 8px;
@@ -1147,6 +1206,10 @@ main h1:focus {
 }
 
 @media (max-width: 600px) {
+  .campos-dobles {
+    grid-template-columns: 1fr;
+  }
+
   .navbar {
     top: 12px;
     width: calc(100% - 24px);

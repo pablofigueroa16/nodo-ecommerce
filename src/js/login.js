@@ -1,5 +1,6 @@
 import { iniciarSesion } from "./utils/sesion.js";
-import { buscarUsuario } from "./utils/usuarios.js";
+import { verificarCredenciales } from "./utils/usuarios.js";
+import { reglas, activarValidaciones, mostrarError } from "./utils/validaciones.js";
 import { rutaDePagina, existePagina } from "./utils/rutas.js";
 
 const formulario = document.querySelector(".caja-form form");
@@ -21,23 +22,35 @@ if (volver !== "home") {
   document.querySelector(".pie-form a").href = rutaDePagina("registro", { volver });
 }
 
-// Sin registro previo, el nombre sale de la parte del email antes de la @.
-function nombreDesdeEmail(email) {
-  const nombre = email.split("@")[0];
-  return nombre.charAt(0).toUpperCase() + nombre.slice(1);
-}
+const validarTodo = activarValidaciones(formulario, {
+  email: reglas.email,
+  password: reglas.requerido
+});
 
-formulario.addEventListener("submit", (evento) => {
+formulario.addEventListener("submit", async (evento) => {
   evento.preventDefault();
 
-  const email = formulario.email.value.trim().toLowerCase();
-  const registrado = buscarUsuario(email);
+  if (!validarTodo()) {
+    return;
+  }
 
-  iniciarSesion({
-    nombre: registrado ? registrado.nombre : nombreDesdeEmail(email),
-    apellido: registrado ? registrado.apellido : "",
-    email
-  });
+  const email = formulario.email.value.trim().toLowerCase();
+  const resultado = await verificarCredenciales(email, formulario.password.value);
+
+  if (!resultado.ok && resultado.motivo === "email") {
+    mostrarError(formulario.email, "No hay ninguna cuenta con este email. Registrate primero.");
+    formulario.email.focus();
+    return;
+  }
+
+  if (!resultado.ok) {
+    mostrarError(formulario.password, "La contraseña no es correcta.");
+    formulario.password.select();
+    return;
+  }
+
+  const { nombre, apellido } = resultado.usuario;
+  iniciarSesion({ nombre, apellido, email });
 
   window.location.href = rutaDePagina(volver);
 });

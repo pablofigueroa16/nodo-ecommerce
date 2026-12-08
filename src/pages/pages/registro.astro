@@ -3,36 +3,86 @@ import Base from "../../layouts/Base.astro";
 ---
 
 <Base titulo="Nodo | Crear cuenta" claseBody="pagina-form" navbar="simple">
-  <section class="caja-form">
+  <section class="caja-form caja-form-ancha">
     <p class="form-eyebrow">Cuenta</p>
     <h1>Crear cuenta</h1>
     <p class="form-bajada">Completá tus datos y empezá a comprar en Nodo.</p>
 
-    <form>
-      <div class="campo">
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Pablo" required>
-      </div>
+    <!-- Las validaciones las hace src/js/utils/validaciones.js -->
+    <form novalidate>
+      <fieldset class="grupo-form">
+        <legend>Datos personales</legend>
 
-      <div class="campo">
-        <label for="apellido">Apellido</label>
-        <input type="text" id="apellido" name="apellido" placeholder="Figueroa" required>
-      </div>
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Pablo" autocomplete="given-name" required>
+          </div>
 
-      <div class="campo">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
-      </div>
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Figueroa" autocomplete="family-name" required>
+          </div>
 
-      <div class="campo">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" name="password" placeholder="••••••••" required>
-      </div>
+          <div class="campo">
+            <label for="dni">DNI</label>
+            <input type="text" id="dni" name="dni" placeholder="30123456" inputmode="numeric" maxlength="8" required>
+          </div>
 
-      <div class="campo">
-        <label for="nacimiento">Fecha de nacimiento</label>
-        <input type="date" id="nacimiento" name="nacimiento" required>
-      </div>
+          <div class="campo">
+            <label for="nacimiento">Fecha de nacimiento</label>
+            <input type="date" id="nacimiento" name="nacimiento" autocomplete="bday" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-form">
+        <legend>Contacto y envío</legend>
+
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="351 555-1234" autocomplete="tel" required>
+          </div>
+
+          <div class="campo campo-completo">
+            <label for="direccion">Dirección</label>
+            <input type="text" id="direccion" name="direccion" placeholder="Av. Colón 1234, 2° B" autocomplete="street-address" required>
+          </div>
+
+          <div class="campo">
+            <label for="localidad">Localidad</label>
+            <input type="text" id="localidad" name="localidad" placeholder="Córdoba" autocomplete="address-level2" required>
+          </div>
+
+          <div class="campo">
+            <label for="codigoPostal">Código postal</label>
+            <input type="text" id="codigoPostal" name="codigoPostal" placeholder="5000" autocomplete="postal-code" maxlength="8" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-form">
+        <legend>Contraseña</legend>
+
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" aria-describedby="ayuda-password" required>
+          </div>
+
+          <div class="campo">
+            <label for="repetirPassword">Repetir contraseña</label>
+            <input type="password" id="repetirPassword" name="repetirPassword" placeholder="••••••••" autocomplete="new-password" required>
+          </div>
+        </div>
+        <p class="campo-ayuda" id="ayuda-password">Mínimo 8 caracteres, con al menos una letra y un número.</p>
+      </fieldset>
 
       <button class="btn-enviar" type="submit">Registrarme</button>
     </form>
