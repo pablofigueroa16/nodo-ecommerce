@@ -1,0 +1,51 @@
+---
+// Estructura común de todas las páginas: <head>, navbar, main y footer.
+// El navbar y el footer llegan vacíos y los completa el JS
+// (src/js/components/navbar.js y footer.js) en el navegador.
+import "../styles/global.css";
+
+interface Props {
+  titulo: string;
+  claseBody?: string;
+  // "simple": solo el logo (login y registro).
+  navbar?: "completo" | "simple";
+}
+
+const { titulo, claseBody, navbar = "completo" } = Astro.props;
+
+// Rutas relativas: "../" desde /pages, "./" desde la raíz.
+const raiz = Astro.url.pathname.includes("/pages/") ? "../" : "./";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{titulo}</title>
+  <link rel="icon" type="image/svg+xml" href={`${raiz}img/logo.svg`}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+</head>
+<body class={claseBody}>
+
+  <!-- Navbar: lo arma src/js/components/navbar.js -->
+  <header class="navbar" data-variante={navbar === "simple" ? "simple" : undefined}></header>
+
+  <!-- Contenido -->
+  <main>
+    <slot />
+  </main>
+
+  <!-- Footer: lo arma src/js/components/footer.js -->
+  <footer></footer>
+
+  <!-- Scripts al final del body: navbar y footer, y después el de cada página -->
+  <script>
+    import "../js/main.js";
+  </script>
+  <slot name="scripts" />
+
+</body>
+</html>

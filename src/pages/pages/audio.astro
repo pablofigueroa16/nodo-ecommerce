@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Audio">
+  <h1>Audio</h1>
+  <p class="bajada">Auriculares, parlantes y micrófonos para escuchar y grabar.</p>
+
+  <!-- Las cards se cargan desde data/productos.json -->
+  <div class="grilla" data-categoria="audio"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/categoria.js";
+    </script>
+  </Fragment>
+</Base>

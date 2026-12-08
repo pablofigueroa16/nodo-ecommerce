@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Componentes">
+  <h1>Componentes</h1>
+  <p class="bajada">Placas, memorias y almacenamiento para armar o mejorar tu PC.</p>
+
+  <!-- Las cards se cargan desde data/productos.json -->
+  <div class="grilla" data-categoria="componentes"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/categoria.js";
+    </script>
+  </Fragment>
+</Base>

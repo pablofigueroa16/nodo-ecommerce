@@ -6,3 +6,8 @@ desktop.ini
 # Editores
 .vscode/
 .idea/
+
+# Dependencias y build
+node_modules/
+dist/
+.astro/

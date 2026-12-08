@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Notebooks">
+  <h1>Notebooks</h1>
+  <p class="bajada">Equipos portátiles para estudio, trabajo y gaming.</p>
+
+  <!-- Las cards se cargan desde data/productos.json -->
+  <div class="grilla" data-categoria="notebooks"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/categoria.js";
+    </script>
+  </Fragment>
+</Base>

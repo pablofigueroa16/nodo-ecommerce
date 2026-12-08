@@ -1,0 +1,29 @@
+/* ===== Hoja principal: Tailwind + estilos propios ===== */
+
+/* Orden de las capas: lo que está más a la derecha gana.
+   Así una clase de Tailwind puede pisar un estilo propio cuando hace falta. */
+@layer theme, base, components, utilities;
+
+/* Tailwind sin su reset (preflight): la base del sitio la define estilos.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Estilos propios del sitio (variables, Flexbox, Grid, responsive). */
+@import "./estilos.css" layer(components);
+
+/* Los colores y fuentes de Nodo, disponibles como clases de Tailwind:
+   bg-acento, text-texto-suave, border-borde, font-titulos, etc.
+   Toman el valor de las variables de CSS, así un tema oscuro los cambia a todos. */
+@theme inline {
+  --color-acento: var(--acento);
+  --color-acento-oscuro: var(--acento-oscuro);
+  --color-acento-suave: var(--acento-suave);
+  --color-secundario: var(--secundario);
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+  --font-texto: var(--fuente-texto);
+  --font-titulos: var(--fuente-titulos);
+}

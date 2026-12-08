@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Carrito">
+  <h1 tabindex="-1">Tu carrito</h1>
+  <p class="bajada">Revisá los productos, ajustá las cantidades y finalizá tu compra.</p>
+
+  <!-- Se completa con los productos guardados en el carrito -->
+  <div class="carrito" id="carrito"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/carrito.js";
+    </script>
+  </Fragment>
+</Base>

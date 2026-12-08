@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Periféricos">
+  <h1>Periféricos</h1>
+  <p class="bajada">Todo lo que conectás a tu equipo: teclados, mouses y monitores.</p>
+
+  <!-- Las cards se cargan desde data/productos.json -->
+  <div class="grilla" data-categoria="perifericos"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/categoria.js";
+    </script>
+  </Fragment>
+</Base>
