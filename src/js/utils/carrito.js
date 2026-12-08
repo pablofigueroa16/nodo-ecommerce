@@ -1,21 +1,25 @@
-// Carrito guardado en localStorage: un array con los datos de cada producto
-// elegido y su cantidad. Cada cambio avisa con el evento "carrito:cambio"
-// para que el navbar actualice el contador.
+// Carrito guardado en sessionStorage: un array con los datos de cada producto
+// elegido y su cantidad. Dura solo mientras la sesión está activa: se borra al
+// cerrar la pestaña o al cerrar sesión. Cada cambio avisa con el evento
+// "carrito:cambio" para que el navbar actualice el contador.
 const CLAVE_CARRITO = "nodo-carrito";
+
+// Hasta el IEFI el carrito vivía en localStorage: se borra lo que haya quedado.
+localStorage.removeItem(CLAVE_CARRITO);
 
 export const CANTIDAD_MINIMA = 1;
 export const CANTIDAD_MAXIMA = 10;
 
 export function obtenerCarrito() {
   try {
-    return JSON.parse(localStorage.getItem(CLAVE_CARRITO)) ?? [];
+    return JSON.parse(sessionStorage.getItem(CLAVE_CARRITO)) ?? [];
   } catch {
     return [];
   }
 }
 
 function guardarCarrito(carrito) {
-  localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+  sessionStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
   document.dispatchEvent(new CustomEvent("carrito:cambio"));
 }
 

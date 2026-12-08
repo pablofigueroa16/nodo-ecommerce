@@ -360,6 +360,20 @@ contrario: solo un usuario logueado puede agregar productos. Ahora:
 
 El sitio se sigue pudiendo recorrer completo sin cuenta.
 
+### Carrito en sessionStorage
+
+La consigna pide que el carrito dure solo mientras la sesión está activa, así
+que pasó de `localStorage` a `sessionStorage` (clave `nodo-carrito`):
+
+- se borra al cerrar la pestaña, igual que la sesión;
+- "Cerrar sesión" vacía el carrito;
+- cada pestaña tiene su propio carrito, por eso ya no se escucha el evento
+  `storage` (solo lo dispara `localStorage` entre pestañas);
+- si quedó un carrito viejo en `localStorage`, se borra al cargar.
+
+`localStorage` queda para lo que tiene que durar entre sesiones: los usuarios
+registrados y, más adelante, las preferencias.
+
 ### Validaciones personalizadas
 
 Los formularios usan `novalidate` y se validan con JavaScript propio

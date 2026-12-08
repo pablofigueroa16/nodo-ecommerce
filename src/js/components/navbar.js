@@ -1,7 +1,7 @@
 import { categorias } from "../data/paginas.js";
 import { rutaDesdeRaiz, rutaDePagina, esPaginaActual } from "../utils/rutas.js";
 import { obtenerUsuario, cerrarSesion } from "../utils/sesion.js";
-import { contarUnidades } from "../utils/carrito.js";
+import { contarUnidades, vaciarCarrito } from "../utils/carrito.js";
 
 const ICONO_CARRITO = `
   <svg class="icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -102,6 +102,8 @@ export function renderNavbar(contenedor) {
     // El nombre lo escribió el usuario: se inserta como texto, no como HTML.
     contenedor.querySelector(".saludo strong").textContent = usuario.nombre;
     contenedor.querySelector(".btn-logout").addEventListener("click", () => {
+      // El carrito dura lo que la sesión: al salir, se vacía.
+      vaciarCarrito();
       cerrarSesion();
       window.location.href = rutaDePagina("home");
     });
@@ -109,6 +111,4 @@ export function renderNavbar(contenedor) {
 
   actualizarContadorCarrito(contenedor);
   document.addEventListener("carrito:cambio", () => actualizarContadorCarrito(contenedor));
-  // Si el carrito cambia en otra pestaña, también se actualiza acá.
-  window.addEventListener("storage", () => actualizarContadorCarrito(contenedor));
 }

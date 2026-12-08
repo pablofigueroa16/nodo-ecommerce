@@ -162,7 +162,4 @@ function enfocarDespuesDeCambio(id, accion) {
   }
 }
 
-// Si el carrito cambia en otra pestaña, se vuelve a dibujar.
-window.addEventListener("storage", mostrarCarrito);
-
 mostrarCarrito();
