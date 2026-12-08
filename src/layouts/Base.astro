@@ -23,6 +23,18 @@ const raiz = Astro.url.pathname.includes("/pages/") ? "../" : "./";
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{titulo}</title>
+  <!-- Tema guardado (localStorage) o, si nunca eligió, el del sistema.
+       Va en el <head> y sin procesar para aplicarse antes de dibujar la página. -->
+  <script is:inline>
+    try {
+      const tema = localStorage.getItem("nodo-tema");
+      const sistemaOscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.tema =
+        tema === "claro" || tema === "oscuro" ? tema : sistemaOscuro ? "oscuro" : "claro";
+    } catch {
+      document.documentElement.dataset.tema = "claro";
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href={`${raiz}img/logo.svg`}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -53,6 +53,40 @@
   --transicion-lenta: 0.35s ease;
 }
 
+/* ===== Tema oscuro ===== */
+/* Mismos nombres de variables, otros valores. Como todo el sitio (y las clases
+   de Tailwind) usa estas variables, alcanza con cambiarlas acá. */
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+
+  --acento: #4d6bff;
+  --acento-oscuro: #3a57e8;
+  --acento-suave: rgba(77, 107, 255, 0.16);
+  --anillo-foco: rgba(110, 138, 255, 0.35);
+  --acento-brillo: rgba(77, 107, 255, 0.22);
+  --linea-acento: rgba(140, 160, 255, 0.07);
+
+  --secundario: #ff7a2e;
+  --secundario-oscuro: #ff8f52;
+  --secundario-suave: rgba(255, 122, 46, 0.14);
+
+  --fondo: #0b0f1a;
+  --superficie: #141a29;
+  --superficie-vidrio: rgba(20, 26, 41, 0.8);
+  --texto: #e8ecf5;
+  --texto-suave: #a3acc2;
+  --placeholder: #6b748a;
+  --borde: #262e42;
+  --borde-hover: #38425c;
+  --error: #ff7b7b;
+  --error-foco: rgba(255, 123, 123, 0.2);
+
+  --sombra-sm: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --sombra-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --sombra-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
 /* ===== Base ===== */
 
 * {
@@ -185,7 +219,43 @@ h3 {
 .btn-logout:hover {
   background-color: var(--texto);
   border-color: var(--texto);
-  color: var(--texto-invertido);
+  color: var(--fondo);
+}
+
+/* Botón de tema claro / oscuro */
+.btn-tema {
+  order: 1; /* en escritorio va al final del navbar */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pildora);
+  background-color: transparent;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.btn-tema:hover {
+  background-color: var(--fondo);
+  border-color: var(--borde-hover);
+}
+
+.navbar[data-variante="simple"] .btn-tema {
+  margin-left: auto;
+}
+
+/* Se muestra la luna en el tema claro (para pasar a oscuro) y el sol en el oscuro */
+.btn-tema .icono-sol,
+[data-tema="oscuro"] .btn-tema .icono-luna {
+  display: none;
+}
+
+[data-tema="oscuro"] .btn-tema .icono-sol {
+  display: block;
 }
 
 .btn-carrito {
@@ -387,12 +457,13 @@ h1 {
 }
 
 .btn-primario {
-  background-color: var(--superficie);
-  color: var(--acento);
+  /* Va sobre el azul del hero: blanco en los dos temas */
+  background-color: var(--texto-invertido);
+  color: var(--acento-oscuro);
 }
 
 .btn-primario:hover {
-  background-color: var(--acento-suave);
+  background-color: var(--texto-invertido-suave);
   transform: translateY(-2px);
 }
 
@@ -915,7 +986,7 @@ a.tarjeta:hover .tarjeta-foto img {
   border-radius: var(--radio-pildora);
   background-color: var(--texto);
   box-shadow: var(--sombra-md);
-  color: var(--texto-invertido);
+  color: var(--fondo);
   font-size: 14px;
   font-weight: 500;
   text-align: center;
@@ -1155,7 +1226,17 @@ main h1:focus {
 
 /* ===== Responsive ===== */
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
+  /* En celular el botón de tema queda en la primera fila, junto a la hamburguesa */
+  .btn-tema {
+    order: 0;
+    margin-left: auto;
+  }
+
+  .btn-tema + .menu-toggle + .menu-boton {
+    margin-left: 8px;
+  }
+
   .navbar {
     gap: 0;
     padding: 10px 12px 10px 18px;

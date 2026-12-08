@@ -11,6 +11,10 @@
 /* Estilos propios del sitio (variables, Flexbox, Grid, responsive). */
 @import "./estilos.css" layer(components);
 
+/* La variante dark: de Tailwind sigue al tema elegido en el sitio (data-tema),
+   no solo al del sistema. Ej.: text-green-700 dark:text-green-400 */
+@custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
 /* Los colores y fuentes de Nodo, disponibles como clases de Tailwind:
    bg-acento, text-texto-suave, border-borde, font-titulos, etc.
    Toman el valor de las variables de CSS, así un tema oscuro los cambia a todos. */

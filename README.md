@@ -63,7 +63,8 @@ nodo-ecommerce/
 │       ├── data/paginas.js         Array de páginas (títulos, rutas y tipo)
 │       ├── services/productos.js   fetch del catálogo JSON
 │       ├── components/     navbar, footer, card, aviso y estado
-│       └── utils/          rutas, sesión, usuarios, carrito y formato de precios
+│       └── utils/          rutas, sesión, usuarios, carrito, preferencias,
+│                           validaciones y formato de precios
 ├── .github/workflows/
 │   └── deploy.yml          Compila y publica en GitHub Pages con cada push a main
 ├── ENTREGA.md              Documento de la entrega final de la cursada
@@ -339,8 +340,8 @@ categoría: notebook ultradelgada, webcam, auriculares in-ear y procesador. El
 catálogo de `data/productos.json` quedó con 20 productos. Como el navbar, el
 footer y el home se arman desde el array de `src/js/data/paginas.js`, alcanzó
 con agregar la página ahí: los links aparecen solos. Con un link más, el menú
-hamburguesa pasa a aparecer desde 1080 px para abajo, para que el navbar no se
-parta en dos filas.
+hamburguesa pasó a aparecer desde 1080 px (y después 1120 px, con el botón de
+tema) para que el navbar no se parta en dos filas.
 
 Con 4 productos por categoría, la grilla pasó a 4 columnas en escritorio
 (`minmax(220px, 1fr)`), el home muestra 4 productos de cada categoría y las 5
@@ -373,6 +374,25 @@ que pasó de `localStorage` a `sessionStorage` (clave `nodo-carrito`):
 
 `localStorage` queda para lo que tiene que durar entre sesiones: los usuarios
 registrados y, más adelante, las preferencias.
+
+### Preferencia: tema claro u oscuro (localStorage)
+
+El botón con el sol o la luna del navbar cambia el tema y lo guarda en
+`localStorage` (clave `nodo-tema`), así se mantiene aunque se cierre el
+navegador. Si el usuario nunca eligió, se usa el tema de su sistema
+(`prefers-color-scheme`).
+
+- El tema se aplica con el atributo `data-tema` en `<html>`, y en
+  `estilos.css` el bloque `:root[data-tema="oscuro"]` cambia los valores de
+  las variables de color. Como todo el sitio usa esas variables, no hubo que
+  tocar cada componente.
+- Las clases de Tailwind también siguen el tema: los colores de Nodo leen las
+  mismas variables, y la variante `dark:` se configuró para responder a
+  `data-tema` (`@custom-variant` en `global.css`).
+- Un script chico en el `<head>` (`Base.astro`) aplica el tema antes de que
+  se dibuje la página, para que no se vea un parpadeo del tema claro.
+- El botón tiene `aria-label` y `aria-pressed` para los lectores de pantalla.
+- Con el botón nuevo, el menú hamburguesa aparece desde 1120 px para abajo.
 
 ### Validaciones personalizadas
 

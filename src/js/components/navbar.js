@@ -2,6 +2,7 @@ import { categorias } from "../data/paginas.js";
 import { rutaDesdeRaiz, rutaDePagina, esPaginaActual } from "../utils/rutas.js";
 import { obtenerUsuario, cerrarSesion } from "../utils/sesion.js";
 import { contarUnidades, vaciarCarrito } from "../utils/carrito.js";
+import { obtenerTemaActual, alternarTema } from "../utils/preferencias.js";
 
 const ICONO_CARRITO = `
   <svg class="icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -10,6 +11,36 @@ const ICONO_CARRITO = `
     <circle cx="17" cy="19.5" r="1.4" fill="currentColor"/>
   </svg>
 `;
+
+const ICONOS_TEMA = `
+  <svg class="icono icono-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+  <svg class="icono icono-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </svg>
+`;
+
+function crearBotonTema() {
+  return `<button class="btn-tema" type="button">${ICONOS_TEMA}</button>`;
+}
+
+// El texto del botón dice a qué tema se pasa; aria-pressed indica si el oscuro está activo.
+function actualizarBotonTema(boton) {
+  const oscuro = obtenerTemaActual() === "oscuro";
+  const texto = oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  boton.setAttribute("aria-pressed", String(oscuro));
+  boton.setAttribute("aria-label", texto);
+  boton.title = texto;
+}
+
+function activarBotonTema(contenedor) {
+  const boton = contenedor.querySelector(".btn-tema");
+  actualizarBotonTema(boton);
+  boton.addEventListener("click", alternarTema);
+  document.addEventListener("tema:cambio", () => actualizarBotonTema(boton));
+}
 
 function crearMarca() {
   return `
@@ -58,6 +89,8 @@ function crearNavbarCompleto(usuario) {
   return `
     ${crearMarca()}
 
+    ${crearBotonTema()}
+
     <input class="menu-toggle" type="checkbox" id="menu-toggle">
     <label class="menu-boton" for="menu-toggle" aria-label="Abrir menú">
       <span></span>
@@ -91,12 +124,14 @@ function actualizarContadorCarrito(contenedor) {
 
 export function renderNavbar(contenedor) {
   if (contenedor.dataset.variante === "simple") {
-    contenedor.innerHTML = crearMarca();
+    contenedor.innerHTML = crearMarca() + crearBotonTema();
+    activarBotonTema(contenedor);
     return;
   }
 
   const usuario = obtenerUsuario();
   contenedor.innerHTML = crearNavbarCompleto(usuario);
+  activarBotonTema(contenedor);
 
   if (usuario) {
     // El nombre lo escribió el usuario: se inserta como texto, no como HTML.
