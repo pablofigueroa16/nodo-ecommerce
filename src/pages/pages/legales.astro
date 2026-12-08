@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Legales">
+  <h1>Legales</h1>
+  <p class="bajada">Lo que tenés que saber antes de usar Nodo.</p>
+
+  <div class="legales">
+    <section id="terminos" aria-labelledby="titulo-terminos">
+      <h2 id="titulo-terminos">Términos y condiciones</h2>
+      <p>
+        Nodo es una tienda <strong>ficticia</strong>: es el trabajo integrador de la
+        materia Aplicaciones Web I. Los productos, precios, fotos y datos de contacto
+        son de ejemplo. No se venden productos ni se cobran pagos, y "Finalizar compra"
+        solo simula el pedido.
+      </p>
+    </section>
+
+    <section id="privacidad" aria-labelledby="titulo-privacidad">
+      <h2 id="titulo-privacidad">Política de privacidad</h2>
+      <p>
+        El sitio no tiene servidor ni base de datos. Todo lo que cargás queda guardado
+        solo en tu navegador:
+      </p>
+      <ul>
+        <li><strong>localStorage:</strong> los usuarios registrados y el tema elegido. La contraseña no se guarda: se guarda un hash SHA-256.</li>
+        <li><strong>sessionStorage:</strong> la sesión iniciada y el carrito. Se borran al cerrar la pestaña o la sesión.</li>
+      </ul>
+      <p>
+        Nadie más puede ver esos datos. Para borrarlos, limpiá los datos del sitio desde
+        la configuración de tu navegador.
+      </p>
+    </section>
+
+    <section id="consumidor" aria-labelledby="titulo-consumidor">
+      <h2 id="titulo-consumidor">Defensa de las y los consumidores</h2>
+      <p>
+        En Argentina, las tiendas online tienen que informar dónde hacer reclamos. Si
+        algún día Nodo vende de verdad, este es el lugar:{" "}
+        <a href="https://www.argentina.gob.ar/economia/industria-y-comercio/defensadelconsumidor" target="_blank" rel="noopener">Defensa de las y los Consumidores</a>.
+      </p>
+    </section>
+  </div>
+</Base>

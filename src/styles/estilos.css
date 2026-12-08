@@ -1209,6 +1209,43 @@ a.tarjeta:hover .tarjeta-foto img {
   text-decoration: underline;
 }
 
+/* ===== Legales ===== */
+
+.legales {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.legales section {
+  padding: 24px 28px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  scroll-margin-top: 110px; /* para que el navbar fijo no tape el título al ir a #privacidad */
+}
+
+.legales h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.legales p,
+.legales li {
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+
+.legales p:last-child {
+  margin-bottom: 0;
+}
+
+.legales a {
+  color: var(--acento);
+  font-weight: 600;
+}
+
 /* ===== Accesibilidad ===== */
 
 a:focus-visible,

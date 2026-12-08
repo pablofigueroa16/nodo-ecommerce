@@ -49,6 +49,7 @@ nodo-ecommerce/
 │   │       ├── audio.astro       Categoría: Audio
 │   │       ├── componentes.astro Categoría: Componentes
 │   │       ├── redes.astro       Categoría: Redes
+│   │       ├── legales.astro     Términos, privacidad y defensa del consumidor
 │   │       └── carrito.astro     Carrito de compras
 │   ├── styles/
 │   │   ├── global.css      Tailwind + colores de Nodo como clases de Tailwind
@@ -410,6 +411,21 @@ un poco menos de separación, y un nombre muy largo en el saludo se corta con
 Como pide la consigna, "Cerrar sesión" borra el usuario de `sessionStorage`,
 vacía el carrito y redirige al login, que muestra el aviso "Cerraste sesión".
 El aviso aparece una sola vez (si se recarga la página, ya no está).
+
+### Footer con información complementaria
+
+El footer (inyectado con JS y maquetado con Tailwind) suma:
+
+- **Contacto:** email, horario y envíos. Son datos de ejemplo de una tienda
+  ficticia; el email usa el dominio `.example`, que está reservado y no es de
+  nadie.
+- **Redes:** Instagram, Facebook y YouTube. Como no hay cuentas reales, al
+  tocarlas aparece un aviso en lugar de llevar a una página que no existe.
+- **Legales:** links a `pages/legales.html`, que explica que es una tienda de
+  práctica, qué datos se guardan en el navegador y dónde reclamar (Defensa de
+  las y los Consumidores, obligatorio para tiendas online en Argentina).
+- **Newsletter** con validación del email.
+- **Autor:** "Hecho por Pablo Figueroa", con link a mi perfil de GitHub.
 
 ### Validaciones personalizadas
 

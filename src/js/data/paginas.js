@@ -1,4 +1,4 @@
-// tipo: "inicio", "categoria", "carrito" o "cuenta".
+// tipo: "inicio", "categoria", "carrito", "cuenta" o "legal".
 // El navbar muestra el inicio y las categorías (la consigna del IEFI pide el
 // link a Home); el footer, las categorías y las páginas de cuenta.
 export const paginas = [
@@ -10,7 +10,8 @@ export const paginas = [
   { id: "redes", titulo: "Redes", ruta: "pages/redes.html", tipo: "categoria" },
   { id: "carrito", titulo: "Carrito", ruta: "pages/carrito.html", tipo: "carrito" },
   { id: "login", titulo: "Iniciar sesión", ruta: "pages/login.html", tipo: "cuenta" },
-  { id: "registro", titulo: "Crear cuenta", ruta: "pages/registro.html", tipo: "cuenta" }
+  { id: "registro", titulo: "Crear cuenta", ruta: "pages/registro.html", tipo: "cuenta" },
+  { id: "legales", titulo: "Legales", ruta: "pages/legales.html", tipo: "legal" }
 ];
 
 export const categorias = paginas.filter((pagina) => pagina.tipo === "categoria");

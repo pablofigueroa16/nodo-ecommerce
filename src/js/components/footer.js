@@ -1,5 +1,6 @@
 import { paginas, categorias } from "../data/paginas.js";
 import { rutaDesdeRaiz, rutaDePagina } from "../utils/rutas.js";
+import { mostrarAviso } from "./aviso.js";
 
 // Footer maquetado con clases de Tailwind (grid, flex, colores de Nodo).
 // Se inyecta con JS en todas las páginas, igual que el navbar.
@@ -11,6 +12,58 @@ function crearLista(lista) {
   return lista
     .map((pagina) => `<li><a class="${CLASE_LINK}" href="${rutaDesdeRaiz(pagina.ruta)}">${pagina.titulo}</a></li>`)
     .join("");
+}
+
+// Datos de contacto de la tienda. Son de ejemplo: Nodo es una tienda ficticia
+// (el dominio .example está reservado y no pertenece a nadie).
+const CONTACTO = {
+  email: "hola@nodo.example",
+  horario: "Lunes a viernes de 9 a 18 h",
+  envios: "Envíos a todo el país"
+};
+
+// Redes de ejemplo: no hay cuentas reales, así que al tocarlas se avisa.
+const REDES = [
+  {
+    nombre: "Instagram",
+    icono: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>'
+  },
+  {
+    nombre: "Facebook",
+    icono: '<path d="M14 8.5h2.5V5H14a4 4 0 0 0-4 4v2H8v3.5h2V21h3.5v-6.5H16l.5-3.5h-3V9.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+  },
+  {
+    nombre: "YouTube",
+    icono: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5v5l4.5-2.5Z" fill="currentColor"/>'
+  }
+];
+
+function crearContacto() {
+  return `
+    <ul class="mt-5 mb-0 flex list-none flex-col gap-1.5 p-0">
+      <li><a class="${CLASE_LINK}" href="mailto:${CONTACTO.email}">${CONTACTO.email}</a></li>
+      <li>${CONTACTO.horario}</li>
+      <li>${CONTACTO.envios}</li>
+    </ul>
+    <ul class="mt-4 mb-0 flex list-none gap-2 p-0" aria-label="Redes sociales">
+      ${REDES.map((red) => `
+        <li>
+          <a class="footer-red flex size-9 items-center justify-center rounded-full border border-borde text-texto-suave transition-colors hover:border-acento hover:text-acento"
+             href="#" data-red="${red.nombre}" aria-label="${red.nombre} de Nodo">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${red.icono}</svg>
+          </a>
+        </li>`).join("")}
+    </ul>
+  `;
+}
+
+function activarRedes(contenedor) {
+  contenedor.querySelectorAll(".footer-red").forEach((link) => {
+    link.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      mostrarAviso(`${link.dataset.red} de Nodo: es una tienda de práctica, todavía no tiene redes.`);
+    });
+  });
 }
 
 function crearNewsletter() {
@@ -72,6 +125,7 @@ export function renderFooter(contenedor) {
         <p class="mt-3.5 mb-0 max-w-[36ch] leading-relaxed">
           Tu tienda de tecnología. Notebooks, periféricos, audio, componentes y redes para armar tu setup.
         </p>
+        ${crearContacto()}
       </div>
 
       <nav aria-label="Categorías del pie de página">
@@ -91,13 +145,20 @@ export function renderFooter(contenedor) {
       ${crearNewsletter()}
     </div>
 
-    <div class="mx-auto flex max-w-[1024px] flex-col gap-2 border-t border-borde pt-5 text-[13px] sm:flex-row sm:justify-between">
-      <p class="m-0">Nodo &copy; ${anio} · Todos los derechos reservados</p>
-      <p class="m-0">
-        <a class="${CLASE_LINK}" href="https://github.com/pablofigueroa16/nodo-ecommerce" target="_blank" rel="noopener">Código en GitHub</a>
+    <div class="mx-auto flex max-w-[1024px] flex-col gap-3 border-t border-borde pt-5 text-[13px] md:flex-row md:items-center md:justify-between">
+      <p class="m-0 flex flex-wrap gap-x-3 gap-y-1">
+        <span>Nodo &copy; ${anio}</span>
+        <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#terminos">Términos y condiciones</a>
+        <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#privacidad">Privacidad</a>
+        <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#consumidor">Defensa del consumidor</a>
+      </p>
+      <p class="m-0 text-texto-suave/80">
+        Hecho por
+        <a class="${CLASE_LINK} font-medium" href="https://github.com/pablofigueroa16" target="_blank" rel="noopener">Pablo Figueroa</a>
       </p>
     </div>
   `;
 
   activarNewsletter(contenedor);
+  activarRedes(contenedor);
 }
