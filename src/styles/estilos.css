@@ -6,6 +6,7 @@
   /* ===== Colores ===== */
   --acento: #1f4bff;
   --acento-oscuro: #1535cc;
+  --acento-texto: var(--acento); /* azul para texto y links */
   --acento-suave: #ebf0ff;
   --acento-profundo: #0b1a66;
   --anillo-foco: rgba(31, 75, 255, 0.18);
@@ -61,8 +62,9 @@
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --acento: #4d6bff;
-  --acento-oscuro: #3a57e8;
+  --acento: #4361f5; /* fondo de botones: oscuro para que el texto blanco contraste */
+  --acento-oscuro: #3450e0;
+  --acento-texto: #8ea2ff; /* texto y links: claro para contrastar con el fondo oscuro */
   --acento-suave: rgba(77, 107, 255, 0.16);
   --anillo-foco: rgba(110, 138, 255, 0.35);
   --acento-brillo: rgba(77, 107, 255, 0.22);
@@ -180,7 +182,7 @@ h3 {
 
 .navbar nav a.activo {
   background-color: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
@@ -226,7 +228,6 @@ h3 {
 
 /* Botón de tema claro / oscuro */
 .btn-tema {
-  order: 1; /* en escritorio va al final del navbar */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +269,7 @@ h3 {
 
 .acciones > a.activo {
   background-color: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
@@ -321,6 +322,7 @@ h3 {
 }
 
 .menu-toggle {
+  display: none; /* solo existe en celular (ver Responsive) */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -483,7 +485,7 @@ h1 {
 .btn-secundario:hover {
   background-color: var(--texto-invertido);
   border-color: var(--texto-invertido);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .titulo-seccion {
@@ -567,7 +569,7 @@ a.tarjeta:hover .tarjeta-foto img {
   margin-top: auto;
   font-size: 14px;
   font-weight: 600;
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 /* ===== Tarjeta de producto ===== */
@@ -674,7 +676,7 @@ a.tarjeta:hover .tarjeta-foto img {
 
 .contador-btn:hover:not(:disabled) {
   background-color: var(--acento-suave);
-  color: var(--acento);
+  color: var(--acento-texto);
 }
 
 .contador-btn:focus-visible {
@@ -707,7 +709,7 @@ a.tarjeta:hover .tarjeta-foto img {
   border: 1px solid var(--acento);
   border-radius: var(--radio-pildora);
   background-color: transparent;
-  color: var(--acento);
+  color: var(--acento-texto);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -742,7 +744,7 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .link-ver-todo {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -1015,7 +1017,7 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .resumen-acciones a {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1155,7 +1157,7 @@ a.tarjeta:hover .tarjeta-foto img {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--acento);
+  color: var(--acento-texto);
   text-align: center;
 }
 
@@ -1294,7 +1296,7 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .pie-form a {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
   text-decoration: none;
 }
@@ -1336,7 +1338,7 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .legales a {
-  color: var(--acento);
+  color: var(--acento-texto);
   font-weight: 600;
 }
 
@@ -1364,14 +1366,20 @@ main h1:focus {
 /* ===== Responsive ===== */
 
 @media (max-width: 1180px) {
-  /* En celular el botón de tema queda en la primera fila, junto a la hamburguesa */
-  .btn-tema {
-    order: 0;
-    margin-left: auto;
+  /* En celular: logo, hamburguesa y tema en la primera fila (en el mismo orden
+     que el HTML, así el Tab sigue el orden visual); el menú se abre debajo. */
+  .menu-toggle {
+    display: block;
   }
 
-  .btn-tema + .menu-toggle + .menu-boton {
+  .btn-tema {
+    order: 1;
     margin-left: 8px;
+  }
+
+  .navbar nav,
+  .acciones {
+    order: 2;
   }
 
   .navbar {

@@ -6,7 +6,7 @@ import { mostrarAviso } from "./aviso.js";
 // Se inyecta con JS en todas las páginas, igual que el navbar.
 
 const CLASE_TITULO = "mt-0 mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-texto";
-const CLASE_LINK = "text-texto-suave no-underline transition-colors hover:text-acento";
+const CLASE_LINK = "text-texto-suave no-underline transition-colors hover:text-acento-texto";
 
 function crearLista(lista) {
   return lista
@@ -48,7 +48,7 @@ function crearContacto() {
     <ul class="mt-4 mb-0 flex list-none gap-2 p-0" aria-label="Redes sociales">
       ${REDES.map((red) => `
         <li>
-          <a class="footer-red flex size-9 items-center justify-center rounded-full border border-borde text-texto-suave transition-colors hover:border-acento hover:text-acento"
+          <a class="footer-red flex size-9 items-center justify-center rounded-full border border-borde text-texto-suave transition-colors hover:border-acento hover:text-acento-texto"
              href="#" data-red="${red.nombre}" aria-label="${red.nombre} de Nodo">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${red.icono}</svg>
           </a>
@@ -152,7 +152,7 @@ export function renderFooter(contenedor) {
         <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#privacidad">Privacidad</a>
         <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#consumidor">Defensa del consumidor</a>
       </p>
-      <p class="m-0 text-texto-suave/80">
+      <p class="m-0">
         Hecho por
         <a class="${CLASE_LINK} font-medium" href="https://github.com/pablofigueroa16" target="_blank" rel="noopener">Pablo Figueroa</a>
       </p>

@@ -1,5 +1,8 @@
 # Nodo: entrega final del Trabajo Integrador
 
+> Este documento es la entrega de la cursada (noviembre de 2026). Los cambios
+> del examen final (IEFI) están en el [README](README.md).
+
 Materia: Aplicaciones Web 1
 Autor: Pablo Ezequiel Figueroa
 

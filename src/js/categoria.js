@@ -17,7 +17,7 @@ async function mostrarProductos() {
       return;
     }
 
-    grilla.replaceChildren(...deLaCategoria.map(crearCard));
+    grilla.replaceChildren(...deLaCategoria.map((producto) => crearCard(producto, { nivelTitulo: 2 })));
   } catch (error) {
     console.error(error);
     grilla.replaceChildren(

@@ -89,9 +89,7 @@ function crearNavbarCompleto(usuario) {
   return `
     ${crearMarca()}
 
-    ${crearBotonTema()}
-
-    <input class="menu-toggle" type="checkbox" id="menu-toggle">
+    <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menú de navegación">
     <label class="menu-boton" for="menu-toggle" aria-label="Abrir menú">
       <span></span>
       <span></span>
@@ -108,6 +106,8 @@ function crearNavbarCompleto(usuario) {
       ${crearLinkCarrito()}
       ${crearAccionesDeCuenta(usuario)}
     </div>
+
+    ${crearBotonTema()}
   `;
 }
 

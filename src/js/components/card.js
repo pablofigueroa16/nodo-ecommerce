@@ -15,7 +15,9 @@ export function avisarAgregado(producto, cantidad, enCarrito) {
   }
 }
 
-export function crearCard(producto) {
+// nivelTitulo: en una categoría las cards van debajo del h1, así que su título
+// es h2; en el home van debajo del h2 de cada sección, así que es h3.
+export function crearCard(producto, { nivelTitulo = 3 } = {}) {
   const card = document.createElement("article");
   card.className = "producto";
 
@@ -25,7 +27,7 @@ export function crearCard(producto) {
     </div>
     <div class="producto-cuerpo">
       <p class="producto-specs">${producto.specs}</p>
-      <h3 class="producto-nombre">${producto.nombre}</h3>
+      <h${nivelTitulo} class="producto-nombre">${producto.nombre}</h${nivelTitulo}>
       <p class="producto-desc">${producto.descripcion}</p>
       <div class="producto-pie">
         <span class="precio">${formatearPrecio(producto.precio)}</span>

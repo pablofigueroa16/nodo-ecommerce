@@ -21,6 +21,7 @@
 @theme inline {
   --color-acento: var(--acento);
   --color-acento-oscuro: var(--acento-oscuro);
+  --color-acento-texto: var(--acento-texto);
   --color-acento-suave: var(--acento-suave);
   --color-secundario: var(--secundario);
   --color-fondo: var(--fondo);
