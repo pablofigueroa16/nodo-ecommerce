@@ -333,12 +333,19 @@ Cada producto que se agrega se guarda en la clave `nodo-carrito`:
 
 ### Cinco categorías
 
-La consigna pide al menos 5 categorías. Se sumó **Redes** (routers, switch y
-router de viaje) con 4 productos en `data/productos.json`. Como el navbar, el
+La consigna pide al menos 5 categorías con 4 productos cada una. Se sumó
+**Redes** (routers, switch y router de viaje) y un cuarto producto en cada
+categoría: notebook ultradelgada, webcam, auriculares in-ear y procesador. El
+catálogo de `data/productos.json` quedó con 20 productos. Como el navbar, el
 footer y el home se arman desde el array de `src/js/data/paginas.js`, alcanzó
 con agregar la página ahí: los links aparecen solos. Con un link más, el menú
 hamburguesa pasa a aparecer desde 1080 px para abajo, para que el navbar no se
 parta en dos filas.
+
+Con 4 productos por categoría, la grilla pasó a 4 columnas en escritorio
+(`minmax(220px, 1fr)`), el home muestra 4 productos de cada categoría y las 5
+tarjetas de categoría van en una fila (`.grilla-categorias`). En celular todo
+pasa a una columna.
 
 ### Validaciones personalizadas
 

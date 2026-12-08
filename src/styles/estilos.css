@@ -417,8 +417,14 @@ h1 {
 
 .grilla {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
+}
+
+/* Las 5 categorías del home entran en una sola fila en escritorio */
+.grilla-categorias {
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 20px;
 }
 
 /* ===== Tarjeta de categoria (home) ===== */
@@ -511,6 +517,7 @@ a.tarjeta:hover .tarjeta-foto img {
 .producto-foto img {
   display: block;
   width: 100%;
+  height: auto; /* sin esto, el height="300" del HTML le gana al aspect-ratio */
   aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform var(--transicion-lenta);

@@ -158,5 +158,45 @@
     "precio": 118000,
     "imagen": "img/router-viaje.webp",
     "alt": "Router de viaje compacto con antenas plegables sobre una mesa de madera"
+  },
+  {
+    "id": 17,
+    "categoria": "notebooks",
+    "nombre": "Notebook 13\" ultradelgada",
+    "specs": "Intel Core i7 · 16 GB RAM · 1,2 kg",
+    "descripcion": "Pesa poco más de un kilo y entra en cualquier mochila. Pantalla de buena resolución y batería para todo el día, para quien trabaja o estudia moviéndose de un lado a otro.",
+    "precio": 1350000,
+    "imagen": "img/notebook-13.webp",
+    "alt": "Notebook ultradelgada abierta con la pantalla encendida"
+  },
+  {
+    "id": 18,
+    "categoria": "perifericos",
+    "nombre": "Webcam Full HD",
+    "specs": "1080p · 30 fps · Micrófono doble",
+    "descripcion": "Imagen nítida en 1080p para clases y reuniones por videollamada. Se engancha arriba del monitor o de la notebook y funciona con solo conectarla por USB.",
+    "precio": 72000,
+    "imagen": "img/webcam.webp",
+    "alt": "Webcam negra montada sobre un monitor"
+  },
+  {
+    "id": 19,
+    "categoria": "audio",
+    "nombre": "Auriculares in-ear inalámbricos",
+    "specs": "Bluetooth 5.3 · Estuche de carga · 24 h",
+    "descripcion": "Chicos y livianos, para usar todo el día sin que molesten. Con el estuche de carga llegan a 24 horas de uso, así que los cargás una vez y te olvidás por varios días.",
+    "precio": 59000,
+    "imagen": "img/auriculares-in-ear.webp",
+    "alt": "Auriculares in-ear blancos junto a su estuche de carga"
+  },
+  {
+    "id": 20,
+    "categoria": "componentes",
+    "nombre": "Procesador Ryzen 5",
+    "specs": "6 núcleos · 12 hilos · Socket AM4",
+    "descripcion": "Seis núcleos que rinden para jugar, programar y editar sin que la PC se trabe. Un buen punto de partida para armar o actualizar una computadora de escritorio.",
+    "precio": 210000,
+    "imagen": "img/procesador.webp",
+    "alt": "Procesador AMD Ryzen colocado en una placa madre"
   }
 ]

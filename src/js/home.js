@@ -6,7 +6,7 @@ import { obtenerUsuario } from "./utils/sesion.js";
 import { rutaDesdeRaiz, rutaDePagina } from "./utils/rutas.js";
 
 // Cuántos productos de cada categoría se muestran en el home.
-const PRODUCTOS_POR_CATEGORIA = 3;
+const PRODUCTOS_POR_CATEGORIA = 4;
 
 const contenedor = document.querySelector("#destacados");
 
