@@ -25,3 +25,10 @@ export function esPaginaActual(ruta) {
   }
   return actual.endsWith("/" + ruta);
 }
+
+// Id de la página en la que está el usuario (por ejemplo "audio"), para
+// volver a ella después del login. Si no se reconoce, se vuelve al home.
+export function paginaActual() {
+  const pagina = paginas.find((pagina) => esPaginaActual(pagina.ruta));
+  return pagina ? pagina.id : "home";
+}

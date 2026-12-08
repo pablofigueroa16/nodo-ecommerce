@@ -72,3 +72,33 @@ export function contarUnidades(carrito = obtenerCarrito()) {
 export function calcularTotal(carrito = obtenerCarrito()) {
   return carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
 }
+
+// ===== Producto pendiente =====
+// Si alguien sin sesión toca "Agregar", se guarda lo que eligió hasta que
+// inicie sesión (sessionStorage: dura lo que la pestaña).
+const CLAVE_PENDIENTE = "nodo-agregar-pendiente";
+
+export function guardarPendiente(producto, cantidad) {
+  sessionStorage.setItem(CLAVE_PENDIENTE, JSON.stringify({ producto, cantidad }));
+}
+
+// Devuelve el pendiente sin borrarlo (para mostrarlo en el login).
+export function verPendiente() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLAVE_PENDIENTE));
+  } catch {
+    return null;
+  }
+}
+
+// Devuelve el pendiente (si hay) y lo borra.
+export function tomarPendiente() {
+  try {
+    const pendiente = JSON.parse(sessionStorage.getItem(CLAVE_PENDIENTE));
+    sessionStorage.removeItem(CLAVE_PENDIENTE);
+    return pendiente;
+  } catch {
+    sessionStorage.removeItem(CLAVE_PENDIENTE);
+    return null;
+  }
+}

@@ -347,6 +347,19 @@ Con 4 productos por categoría, la grilla pasó a 4 columnas en escritorio
 tarjetas de categoría van en una fila (`.grilla-categorias`). En celular todo
 pasa a una columna.
 
+### Agregar al carrito pide sesión
+
+En la etapa 4 el carrito se armaba sin cuenta. La consigna del IEFI pide lo
+contrario: solo un usuario logueado puede agregar productos. Ahora:
+
+1. Sin sesión, "Agregar al carrito" muestra un aviso y lleva al login
+   (`?volver=` con la página en la que estaba).
+2. Lo que eligió (producto y cantidad) queda guardado en `sessionStorage`
+   (clave `nodo-agregar-pendiente`) y el login avisa qué se va a sumar.
+3. Al iniciar sesión vuelve a la misma página y el producto se agrega solo.
+
+El sitio se sigue pudiendo recorrer completo sin cuenta.
+
 ### Validaciones personalizadas
 
 Los formularios usan `novalidate` y se validan con JavaScript propio

@@ -2,6 +2,7 @@ import { iniciarSesion } from "./utils/sesion.js";
 import { verificarCredenciales } from "./utils/usuarios.js";
 import { reglas, activarValidaciones, mostrarError } from "./utils/validaciones.js";
 import { rutaDePagina, existePagina } from "./utils/rutas.js";
+import { verPendiente } from "./utils/carrito.js";
 
 const formulario = document.querySelector(".caja-form form");
 const parametros = new URLSearchParams(window.location.search);
@@ -15,6 +16,16 @@ if (emailRegistrado) {
   sessionStorage.removeItem("nodo-email-registrado");
   formulario.email.value = emailRegistrado;
   formulario.password.focus();
+}
+
+// Si llegó acá por tocar "Agregar al carrito" sin sesión, se le explica por qué.
+const pendiente = verPendiente();
+if (pendiente) {
+  const nota = document.createElement("p");
+  nota.className = "mb-5 rounded-[10px] border border-acento/20 bg-acento-suave px-4 py-3 text-sm leading-snug text-texto";
+  nota.setAttribute("role", "status");
+  nota.textContent = `Iniciá sesión para agregar ${pendiente.producto.nombre} al carrito. Apenas entres, lo sumamos.`;
+  formulario.before(nota);
 }
 
 // El link a "Registrate" conserva la página de destino.

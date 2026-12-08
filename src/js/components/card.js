@@ -1,7 +1,19 @@
-import { rutaDesdeRaiz } from "../utils/rutas.js";
+import { rutaDesdeRaiz, rutaDePagina, paginaActual } from "../utils/rutas.js";
+import { haySesion } from "../utils/sesion.js";
 import { formatearPrecio } from "../utils/formato.js";
-import { agregarAlCarrito, CANTIDAD_MINIMA, CANTIDAD_MAXIMA } from "../utils/carrito.js";
+import { agregarAlCarrito, guardarPendiente, CANTIDAD_MINIMA, CANTIDAD_MAXIMA } from "../utils/carrito.js";
 import { mostrarAviso } from "./aviso.js";
+
+// Mensaje después de agregar: cuántas unidades, o que se llegó al máximo.
+export function avisarAgregado(producto, cantidad, enCarrito) {
+  const unidades = cantidad === 1 ? "1 unidad" : `${cantidad} unidades`;
+
+  if (enCarrito === CANTIDAD_MAXIMA) {
+    mostrarAviso(`${producto.nombre}: tenés el máximo de ${CANTIDAD_MAXIMA} unidades en el carrito`);
+  } else {
+    mostrarAviso(`Agregaste ${unidades} de ${producto.nombre} al carrito`);
+  }
+}
 
 export function crearCard(producto) {
   const card = document.createElement("article");
@@ -52,14 +64,19 @@ export function crearCard(producto) {
   });
 
   botonAgregar.addEventListener("click", () => {
-    const enCarrito = agregarAlCarrito(producto, cantidad);
-    const unidades = cantidad === 1 ? "1 unidad" : `${cantidad} unidades`;
-
-    if (enCarrito === CANTIDAD_MAXIMA) {
-      mostrarAviso(`${producto.nombre}: tenés el máximo de ${CANTIDAD_MAXIMA} unidades en el carrito`);
-    } else {
-      mostrarAviso(`Agregaste ${unidades} de ${producto.nombre} al carrito`);
+    // Solo un usuario logueado puede agregar al carrito. Si no hay sesión,
+    // se guarda lo que eligió y se lo lleva al login; al volver se agrega solo.
+    if (!haySesion()) {
+      guardarPendiente(producto, cantidad);
+      botonAgregar.disabled = true;
+      mostrarAviso("Para agregar productos al carrito tenés que iniciar sesión. Te llevamos al login…");
+      setTimeout(() => {
+        window.location.href = rutaDePagina("login", { volver: paginaActual() });
+      }, 1800);
+      return;
     }
+
+    avisarAgregado(producto, cantidad, agregarAlCarrito(producto, cantidad));
 
     cantidad = CANTIDAD_MINIMA;
     actualizarContador();
