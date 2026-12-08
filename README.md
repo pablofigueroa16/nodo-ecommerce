@@ -64,8 +64,10 @@ nodo-ecommerce/
 │       ├── data/paginas.js         Array de páginas (títulos, rutas y tipo)
 │       ├── services/productos.js   fetch del catálogo JSON
 │       ├── components/     navbar, footer, card, aviso y estado
-│       └── utils/          rutas, sesión, usuarios, carrito, preferencias,
-│                           validaciones y formato de precios
+│       └── utils/          rutas, sesión, usuarios, carrito, cálculos,
+│                           preferencias, validaciones y formato de precios
+├── tests/
+│   └── calculos.test.js    Pruebas de los cálculos del carrito (pnpm test)
 ├── .github/workflows/
 │   └── deploy.yml          Compila y publica en GitHub Pages con cada push a main
 ├── ENTREGA.md              Documento de la entrega final de la cursada
@@ -426,6 +428,33 @@ El footer (inyectado con JS y maquetado con Tailwind) suma:
   las y los Consumidores, obligatorio para tiendas online en Argentina).
 - **Newsletter** con validación del email.
 - **Autor:** "Hecho por Pablo Figueroa", con link a mi perfil de GitHub.
+
+### Cálculos dinámicos en el carrito
+
+Los cálculos están en `src/js/utils/calculos.js`, como funciones puras (no
+tocan el DOM ni el storage), y se recalculan al instante cuando cambia una
+cantidad, el envío o el medio de pago:
+
+| Cálculo | Regla |
+|---|---|
+| Subtotal por producto | precio × cantidad |
+| Descuento por cantidad | 10 % en un producto si se llevan 3 o más unidades (se muestra el precio anterior tachado) |
+| Envío | Retiro gratis, estándar $ 8.500 o express $ 15.000 |
+| Envío gratis | El estándar es gratis desde $ 300.000 en productos, con una barra que muestra cuánto falta |
+| Medio de pago | Transferencia −5 %, crédito en 1 pago o 3 cuotas sin interés, 6 cuotas +10 %, 12 cuotas +25 % (sobre productos + envío) |
+| Cuotas | total ÷ cantidad de cuotas |
+| IVA incluido | total − total ÷ 1,21 |
+
+El envío y el medio de pago elegidos se guardan en `sessionStorage`
+(`nodo-checkout`). Al cambiarlos se redibujan solo las cifras, así el foco no
+se pierde. Al finalizar la compra, el mensaje muestra el total y la forma de
+pago.
+
+Las reglas tienen pruebas automáticas en `tests/calculos.test.js`:
+
+```bash
+pnpm test
+```
 
 ### Validaciones personalizadas
 

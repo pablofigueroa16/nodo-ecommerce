@@ -73,9 +73,6 @@ export function contarUnidades(carrito = obtenerCarrito()) {
   return carrito.reduce((total, item) => total + item.cantidad, 0);
 }
 
-export function calcularTotal(carrito = obtenerCarrito()) {
-  return carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
-}
 
 // ===== Producto pendiente =====
 // Si alguien sin sesión toca "Agregar", se guarda lo que eligió hasta que

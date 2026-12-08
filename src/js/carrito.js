@@ -3,8 +3,6 @@ import {
   cambiarCantidad,
   quitarDelCarrito,
   vaciarCarrito,
-  contarUnidades,
-  calcularTotal,
   CANTIDAD_MINIMA,
   CANTIDAD_MAXIMA
 } from "./utils/carrito.js";
@@ -12,6 +10,33 @@ import { obtenerUsuario } from "./utils/sesion.js";
 import { rutaDesdeRaiz, rutaDePagina } from "./utils/rutas.js";
 import { formatearPrecio } from "./utils/formato.js";
 import { mostrarAviso } from "./components/aviso.js";
+import {
+  calcularItem,
+  calcularResumen,
+  ENVIOS,
+  PAGOS,
+  ENVIO_GRATIS_DESDE,
+  DESCUENTO_POR_CANTIDAD
+} from "./utils/calculos.js";
+
+// Envío y medio de pago elegidos: se guardan en sessionStorage, como el carrito.
+const CLAVE_ELECCION = "nodo-checkout";
+
+function obtenerEleccion() {
+  try {
+    const guardada = JSON.parse(sessionStorage.getItem(CLAVE_ELECCION)) ?? {};
+    return {
+      envio: ENVIOS[guardada.envio] ? guardada.envio : "estandar",
+      pago: PAGOS[guardada.pago] ? guardada.pago : "credito"
+    };
+  } catch {
+    return { envio: "estandar", pago: "credito" };
+  }
+}
+
+function guardarEleccion(eleccion) {
+  sessionStorage.setItem(CLAVE_ELECCION, JSON.stringify(eleccion));
+}
 
 const contenedor = document.querySelector("#carrito");
 
@@ -28,7 +53,7 @@ function crearItem(item) {
         <span class="contador-valor">${item.cantidad}</span>
         <button class="contador-btn" type="button" data-accion="sumar" aria-label="Sumar uno de ${item.nombre}"${item.cantidad === CANTIDAD_MAXIMA ? " disabled" : ""}>+</button>
       </div>
-      <p class="item-subtotal">${formatearPrecio(item.precio * item.cantidad)}</p>
+      ${crearSubtotal(item)}
       <button class="btn-eliminar" type="button" data-accion="eliminar" aria-label="Eliminar ${item.nombre} del carrito">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -38,24 +63,68 @@ function crearItem(item) {
   `;
 }
 
-function crearResumen(carrito) {
-  const unidades = contarUnidades(carrito);
+// Subtotal del producto. Con 3 o más unidades muestra el precio sin descuento tachado.
+function crearSubtotal(item) {
+  const { bruto, descuento, neto } = calcularItem(item);
+
+  if (descuento === 0) {
+    const faltan = DESCUENTO_POR_CANTIDAD.minimo - item.cantidad;
+    return `
+      <div class="item-subtotal">
+        <p class="m-0">${formatearPrecio(neto)}</p>
+        <p class="item-promo">Llevando ${faltan} más: ${DESCUENTO_POR_CANTIDAD.porcentaje} % off</p>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="item-subtotal">
+      <p class="m-0"><s class="item-tachado">${formatearPrecio(bruto)}</s> ${formatearPrecio(neto)}</p>
+      <p class="item-promo item-promo-activa">${DESCUENTO_POR_CANTIDAD.porcentaje} % off por llevar ${DESCUENTO_POR_CANTIDAD.minimo} o más</p>
+    </div>
+  `;
+}
+
+function crearOpciones(lista, elegida, texto) {
+  return Object.entries(lista)
+    .map(([id, opcion]) => `<option value="${id}"${id === elegida ? " selected" : ""}>${texto(opcion)}</option>`)
+    .join("");
+}
+
+function textoEnvio(envio) {
+  return envio.costo === 0 ? `${envio.nombre} (gratis)` : `${envio.nombre} (${envio.detalle}): ${formatearPrecio(envio.costo)}`;
+}
+
+function textoPago(pago) {
+  if (pago.ajuste < 0) return `${pago.nombre}: ${-pago.ajuste} % de descuento`;
+  if (pago.ajuste > 0) return `${pago.nombre}: ${pago.ajuste} % de recargo`;
+  return pago.nombre;
+}
+
+function crearResumen() {
+  const eleccion = obtenerEleccion();
 
   return `
     <aside class="carrito-resumen" aria-labelledby="titulo-resumen">
       <h2 id="titulo-resumen">Resumen</h2>
-      <p class="resumen-fila">
-        <span>Productos (${unidades})</span>
-        <span>${formatearPrecio(calcularTotal(carrito))}</span>
-      </p>
-      <p class="resumen-fila">
-        <span>Envío</span>
-        <span>Gratis</span>
-      </p>
-      <p class="resumen-fila resumen-total">
-        <span>Total</span>
-        <span class="precio">${formatearPrecio(calcularTotal(carrito))}</span>
-      </p>
+
+      <div class="campo campo-resumen">
+        <label for="envio">Envío</label>
+        <select id="envio" name="envio" data-eleccion="envio">
+          ${crearOpciones(ENVIOS, eleccion.envio, textoEnvio)}
+        </select>
+      </div>
+
+      <div class="campo campo-resumen">
+        <label for="pago">Medio de pago</label>
+        <select id="pago" name="pago" data-eleccion="pago">
+          ${crearOpciones(PAGOS, eleccion.pago, textoPago)}
+        </select>
+      </div>
+
+      <!-- Los números se calculan con utils/calculos.js y se actualizan al cambiar algo -->
+      <div class="resumen-cifras" aria-live="polite"></div>
+
       <button class="btn-enviar" type="button" data-accion="comprar">Finalizar compra</button>
       <p class="resumen-nota"></p>
       <div class="resumen-acciones">
@@ -90,14 +159,78 @@ function mostrarCarrito() {
     <ul class="carrito-lista" aria-label="Productos en el carrito">
       ${carrito.map(crearItem).join("")}
     </ul>
-    ${crearResumen(carrito)}
+    ${crearResumen()}
   `;
+
+  actualizarCifras();
 
   const usuario = obtenerUsuario();
   contenedor.querySelector(".resumen-nota").textContent = usuario
     ? `Comprás como ${usuario.email}`
     : "Para finalizar la compra vas a tener que iniciar sesión.";
 }
+
+function fila(texto, monto, clase = "") {
+  return `<p class="resumen-fila ${clase}"><span>${texto}</span><span>${monto}</span></p>`;
+}
+
+// Recalcula y dibuja solo las cifras del resumen. Se llama al cambiar el envío
+// o el medio de pago, sin redibujar los selects (así no se pierde el foco).
+function actualizarCifras() {
+  const eleccion = obtenerEleccion();
+  const r = calcularResumen(obtenerCarrito(), eleccion.envio, eleccion.pago);
+  const pago = PAGOS[eleccion.pago];
+
+  let html = fila(`Productos (${r.unidades})`, formatearPrecio(r.bruto));
+
+  if (r.descuentoCantidad > 0) {
+    html += fila("Descuento por cantidad", `− ${formatearPrecio(r.descuentoCantidad)}`, "resumen-descuento");
+  }
+
+  html += fila("Envío", r.envio === 0 ? "Gratis" : formatearPrecio(r.envio));
+
+  if (r.ajustePago < 0) {
+    html += fila(`Descuento ${pago.nombre.toLowerCase()}`, `− ${formatearPrecio(-r.ajustePago)}`, "resumen-descuento");
+  } else if (r.ajustePago > 0) {
+    html += fila(`Recargo ${pago.nombre}`, formatearPrecio(r.ajustePago));
+  }
+
+  html += fila("Total", `<span class="precio">${formatearPrecio(r.total)}</span>`, "resumen-total");
+
+  if (r.cuotas > 1) {
+    html += `<p class="resumen-cuotas">${r.cuotas} cuotas de <strong>${formatearPrecio(r.valorCuota)}</strong></p>`;
+  }
+
+  html += `<p class="resumen-iva">IVA incluido (21 %): ${formatearPrecio(r.ivaIncluido)}</p>`;
+
+  // Barra de progreso hacia el envío gratis (solo tiene sentido con envío estándar).
+  if (eleccion.envio === "estandar") {
+    const avance = Math.min(100, Math.round(((ENVIO_GRATIS_DESDE - r.faltaParaEnvioGratis) / ENVIO_GRATIS_DESDE) * 100));
+    const texto = r.faltaParaEnvioGratis > 0
+      ? `Te faltan <strong>${formatearPrecio(r.faltaParaEnvioGratis)}</strong> para el envío gratis`
+      : "¡Tenés envío gratis!";
+    html += `
+      <div class="envio-gratis">
+        <p class="m-0">${texto}</p>
+        <div class="envio-gratis-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${avance}" aria-label="Avance hacia el envío gratis">
+          <span style="width: ${avance}%"></span>
+        </div>
+      </div>
+    `;
+  }
+
+  contenedor.querySelector(".resumen-cifras").innerHTML = html;
+}
+
+// Cambiar el envío o el medio de pago recalcula al instante.
+contenedor.addEventListener("change", (evento) => {
+  const select = evento.target.closest("[data-eleccion]");
+  if (!select) {
+    return;
+  }
+  guardarEleccion({ ...obtenerEleccion(), [select.dataset.eleccion]: select.value });
+  actualizarCifras();
+});
 
 function finalizarCompra() {
   const usuario = obtenerUsuario();
@@ -107,10 +240,17 @@ function finalizarCompra() {
     return;
   }
 
+  const eleccion = obtenerEleccion();
+  const r = calcularResumen(obtenerCarrito(), eleccion.envio, eleccion.pago);
+  const formaDePago = r.cuotas > 1
+    ? `en ${r.cuotas} cuotas de ${formatearPrecio(r.valorCuota)}`
+    : `con ${PAGOS[eleccion.pago].nombre.toLowerCase()}`;
+
   vaciarCarrito();
+  sessionStorage.removeItem(CLAVE_ELECCION);
   mostrarMensaje(
     `¡Gracias por tu compra, ${usuario.nombre}!`,
-    `Te enviamos el detalle del pedido a ${usuario.email}.`
+    `Pagaste ${formatearPrecio(r.total)} ${formaDePago}. Te enviamos el detalle del pedido a ${usuario.email}.`
   );
 }
 
