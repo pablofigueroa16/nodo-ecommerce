@@ -118,5 +118,45 @@
     "precio": 125000,
     "imagen": "img/ssd-nvme.webp",
     "alt": "Disco de estado sólido SSD"
+  },
+  {
+    "id": 13,
+    "categoria": "redes",
+    "nombre": "Router Wi-Fi 6 AX5400",
+    "specs": "Wi-Fi 6 · Doble banda · 8 antenas",
+    "descripcion": "Ocho antenas para que la señal llegue fuerte a toda la casa. Aguanta varios dispositivos a la vez sin cortes, ideal si en casa juegan online y miran streaming al mismo tiempo.",
+    "precio": 245000,
+    "imagen": "img/router-wifi6.webp",
+    "alt": "Router Wi-Fi 6 negro con varias antenas y luces encendidas"
+  },
+  {
+    "id": 14,
+    "categoria": "redes",
+    "nombre": "Router Wi-Fi doble banda",
+    "specs": "AC1200 · 2,4 y 5 GHz · 4 puertos LAN",
+    "descripcion": "Una opción simple para reemplazar el router del proveedor. Usa la banda de 5 GHz para lo que pide velocidad y la de 2,4 GHz para llegar más lejos.",
+    "precio": 68000,
+    "imagen": "img/router-doble-banda.webp",
+    "alt": "Router Wi-Fi blanco con dos antenas"
+  },
+  {
+    "id": 15,
+    "categoria": "redes",
+    "nombre": "Switch 5 puertos PoE+",
+    "specs": "Gigabit · 4 puertos PoE+ · Metálico",
+    "descripcion": "Suma puertos de red cableada a 1 Gbps. Cuatro de ellos dan energía por el mismo cable, así una cámara IP o un access point no necesitan su propio enchufe.",
+    "precio": 96000,
+    "imagen": "img/switch-poe.webp",
+    "alt": "Switch de red de 5 puertos con cables Ethernet conectados"
+  },
+  {
+    "id": 16,
+    "categoria": "redes",
+    "nombre": "Router de viaje Wi-Fi 6",
+    "specs": "Wi-Fi 6 · USB-C · Bolsillo",
+    "descripcion": "Entra en el bolsillo y arma tu propia red en el hotel o en la oficina. Se alimenta por USB-C, así que lo podés enchufar a la notebook o a un cargador de celular.",
+    "precio": 118000,
+    "imagen": "img/router-viaje.webp",
+    "alt": "Router de viaje compacto con antenas plegables sobre una mesa de madera"
   }
 ]

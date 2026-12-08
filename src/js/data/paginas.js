@@ -6,6 +6,7 @@ export const paginas = [
   { id: "perifericos", titulo: "Periféricos", ruta: "pages/perifericos.html", tipo: "categoria" },
   { id: "audio", titulo: "Audio", ruta: "pages/audio.html", tipo: "categoria" },
   { id: "componentes", titulo: "Componentes", ruta: "pages/componentes.html", tipo: "categoria" },
+  { id: "redes", titulo: "Redes", ruta: "pages/redes.html", tipo: "categoria" },
   { id: "carrito", titulo: "Carrito", ruta: "pages/carrito.html", tipo: "carrito" },
   { id: "login", titulo: "Iniciar sesión", ruta: "pages/login.html", tipo: "cuenta" },
   { id: "registro", titulo: "Crear cuenta", ruta: "pages/registro.html", tipo: "cuenta" }

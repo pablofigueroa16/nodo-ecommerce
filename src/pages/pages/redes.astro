@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base titulo="Nodo | Redes">
+  <h1>Redes</h1>
+  <p class="bajada">Routers, switches y equipos para tener buena conexión en toda la casa.</p>
+
+  <!-- Las cards se cargan desde data/productos.json -->
+  <div class="grilla" data-categoria="redes"></div>
+
+  <Fragment slot="scripts">
+    <script>
+      import "../../js/categoria.js";
+    </script>
+  </Fragment>
+</Base>

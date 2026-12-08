@@ -48,6 +48,7 @@ nodo-ecommerce/
 │   │       ├── perifericos.astro Categoría: Periféricos
 │   │       ├── audio.astro       Categoría: Audio
 │   │       ├── componentes.astro Categoría: Componentes
+│   │       ├── redes.astro       Categoría: Redes
 │   │       └── carrito.astro     Carrito de compras
 │   ├── styles/
 │   │   ├── global.css      Tailwind + colores de Nodo como clases de Tailwind
@@ -329,6 +330,15 @@ Cada producto que se agrega se guarda en la clave `nodo-carrito`:
   JavaScript en el navegador, igual que antes.
 - **Deploy:** un workflow de GitHub Actions compila el sitio y lo publica en
   GitHub Pages con cada push a `main`.
+
+### Cinco categorías
+
+La consigna pide al menos 5 categorías. Se sumó **Redes** (routers, switch y
+router de viaje) con 4 productos en `data/productos.json`. Como el navbar, el
+footer y el home se arman desde el array de `src/js/data/paginas.js`, alcanzó
+con agregar la página ahí: los links aparecen solos. Con un link más, el menú
+hamburguesa pasa a aparecer desde 1080 px para abajo, para que el navbar no se
+parta en dos filas.
 
 ### Validaciones personalizadas
 

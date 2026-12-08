@@ -70,7 +70,7 @@ export function renderFooter(contenedor) {
           Nodo
         </a>
         <p class="mt-3.5 mb-0 max-w-[36ch] leading-relaxed">
-          Tu tienda de tecnología. Notebooks, periféricos, audio y componentes para armar tu setup.
+          Tu tienda de tecnología. Notebooks, periféricos, audio, componentes y redes para armar tu setup.
         </p>
       </div>
 

@@ -1148,7 +1148,7 @@ main h1:focus {
 
 /* ===== Responsive ===== */
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .navbar {
     gap: 0;
     padding: 10px 12px 10px 18px;
