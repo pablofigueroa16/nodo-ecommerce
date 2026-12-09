@@ -9,16 +9,12 @@ import { formatearPrecio } from "../js/utils/formato.js";
 interface Props {
   titulo: string;
   claseBody?: string;
-  // "simple": solo el logo (login y registro).
   navbar?: "completo" | "simple";
-  // Para la página 404: GitHub Pages la muestra en cualquier dirección que no
-  // exista, así que las rutas relativas se toman desde la raíz del sitio con <base>.
   conBase?: boolean;
 }
 
 const { titulo, claseBody, navbar = "completo", conBase = false } = Astro.props;
 
-// Rutas relativas: "../" desde /pages, "./" desde la raíz.
 const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
 ---
 
@@ -29,8 +25,7 @@ const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {conBase && <base href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}`}>}
   <title>{titulo}</title>
-  <!-- Tema guardado (localStorage) o, si nunca eligió, el del sistema.
-       Va en el <head> y sin procesar para aplicarse antes de dibujar la página. -->
+  <!-- Tema antes de dibujar la página -->
   <script is:inline>
     try {
       const tema = localStorage.getItem("nodo-tema");
@@ -48,14 +43,14 @@ const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
 </head>
 <body class={claseBody}>
 
-  <!-- Barra de promociones: los valores salen de las reglas del carrito (calculos.js) -->
+  <!-- Barra de promociones -->
   <aside class="barra-promo" aria-label="Promociones">
     Envío gratis desde {formatearPrecio(ENVIO_GRATIS_DESDE)}
     <span class="barra-promo-extra"><span aria-hidden="true">·</span> {PAGOS.cuotas3.cuotas} cuotas sin interés</span>
     <span class="barra-promo-extra"><span aria-hidden="true">·</span> {DESCUENTO_POR_CANTIDAD.porcentaje} % off llevando {DESCUENTO_POR_CANTIDAD.minimo} unidades</span>
   </aside>
 
-  <!-- Navbar: lo arma src/js/components/navbar.js -->
+  <!-- Navbar (navbar.js) -->
   <header class="navbar" data-variante={navbar === "simple" ? "simple" : undefined}></header>
 
   <!-- Contenido -->
@@ -63,10 +58,10 @@ const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
     <slot />
   </main>
 
-  <!-- Footer: lo arma src/js/components/footer.js -->
+  <!-- Footer (footer.js) -->
   <footer></footer>
 
-  <!-- Scripts al final del body: navbar y footer, y después el de cada página -->
+  <!-- Scripts -->
   <script>
     import "../js/main.js";
   </script>

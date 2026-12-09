@@ -5,7 +5,6 @@ import { rutaDePagina, existePagina } from "./utils/rutas.js";
 const formulario = document.querySelector(".caja-form form");
 const volver = new URLSearchParams(window.location.search).get("volver");
 
-// Regla de cada campo del formulario (por su atributo name).
 const validarTodo = activarValidaciones(formulario, {
   nombre: reglas.nombre,
   apellido: reglas.nombre,
@@ -20,7 +19,6 @@ const validarTodo = activarValidaciones(formulario, {
   repetirPassword: reglas.repetirPassword
 });
 
-// Si cambia la contraseña, se revisa de nuevo que coincida con la repetida.
 formulario.password.addEventListener("input", () => {
   if (formulario.repetirPassword.value) {
     mostrarError(formulario.repetirPassword, reglas.repetirPassword(formulario.repetirPassword.value, formulario));
@@ -37,7 +35,6 @@ formulario.addEventListener("submit", async (evento) => {
   const email = formulario.email.value.trim().toLowerCase();
   const dni = limpiarDni(formulario.dni.value.trim());
 
-  // Validaciones contra los usuarios ya registrados.
   if (existeUsuario(email)) {
     mostrarError(formulario.email, "Ya hay una cuenta con este email. Iniciá sesión.");
     formulario.email.focus();
@@ -63,8 +60,6 @@ formulario.addEventListener("submit", async (evento) => {
     password: formulario.password.value
   });
 
-  // El login completa el email solo. Se pasa por sessionStorage y no por la
-  // URL para que el dato personal no quede en el historial del navegador.
   sessionStorage.setItem("nodo-email-registrado", email);
 
   const parametros = existePagina(volver) ? { volver } : {};

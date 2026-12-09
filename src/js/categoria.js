@@ -7,7 +7,6 @@ const categoria = grilla.dataset.categoria;
 const barraOrden = document.querySelector(".barra-orden");
 const selectOrden = document.querySelector("#orden");
 
-// Formas de ordenar. "destacados" respeta el orden del JSON.
 const ORDENES = {
   destacados: () => 0,
   menor: (a, b) => a.precio - b.precio,
@@ -19,7 +18,6 @@ let productosDeLaCategoria = [];
 
 function dibujarCards() {
   const comparar = ORDENES[selectOrden.value] ?? ORDENES.destacados;
-  // Se ordena una copia, así "Destacados" siempre vuelve al orden original.
   const ordenados = [...productosDeLaCategoria].sort(comparar);
   grilla.replaceChildren(...ordenados.map((producto) => crearCard(producto, { nivelTitulo: 2 })));
 }

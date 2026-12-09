@@ -19,7 +19,7 @@ import {
   DESCUENTO_POR_CANTIDAD
 } from "./utils/calculos.js";
 
-// Envío y medio de pago elegidos: se guardan en sessionStorage, como el carrito.
+// ===== Envío y medio de pago elegidos (sessionStorage) =====
 const CLAVE_ELECCION = "nodo-checkout";
 
 function obtenerEleccion() {
@@ -40,6 +40,7 @@ function guardarEleccion(eleccion) {
 
 const contenedor = document.querySelector("#carrito");
 
+// ===== Productos del carrito =====
 function crearItem(item) {
   return `
     <li class="item-carrito" data-id="${item.id}">
@@ -63,7 +64,6 @@ function crearItem(item) {
   `;
 }
 
-// Subtotal del producto. Con 3 o más unidades muestra el precio sin descuento tachado.
 function crearSubtotal(item) {
   const { bruto, descuento, neto } = calcularItem(item);
 
@@ -85,9 +85,7 @@ function crearSubtotal(item) {
   `;
 }
 
-// Envío y medio de pago como tarjetas elegibles: cada una es un <label> con
-// un radio adentro, así se puede usar con mouse, con teclado (flechas) y con
-// lector de pantalla igual que un radio común.
+// ===== Opciones de envío y pago =====
 function crearOpciones(grupo, lista, elegida, describir) {
   return Object.entries(lista)
     .map(([id, opcion]) => {
@@ -135,6 +133,7 @@ function crearEleccion() {
   `;
 }
 
+// ===== Resumen y cifras =====
 function crearResumen() {
   return `
     <aside class="carrito-resumen" aria-labelledby="titulo-resumen">
@@ -199,8 +198,6 @@ function fila(texto, monto, clase = "") {
   return `<p class="resumen-fila ${clase}"><span>${texto}</span><span>${monto}</span></p>`;
 }
 
-// Recalcula y dibuja solo las cifras del resumen. Se llama al cambiar el envío
-// o el medio de pago, sin redibujar las opciones (así no se pierde el foco).
 function actualizarCifras() {
   const eleccion = obtenerEleccion();
   const r = calcularResumen(obtenerCarrito(), eleccion.envio, eleccion.pago);
@@ -228,7 +225,6 @@ function actualizarCifras() {
 
   html += `<p class="resumen-iva">IVA incluido (21 %): ${formatearPrecio(r.ivaIncluido)}</p>`;
 
-  // Barra de progreso hacia el envío gratis (solo tiene sentido con envío estándar).
   if (eleccion.envio === "estandar") {
     const avance = Math.min(100, Math.round(((ENVIO_GRATIS_DESDE - r.faltaParaEnvioGratis) / ENVIO_GRATIS_DESDE) * 100));
     const texto = r.faltaParaEnvioGratis > 0
@@ -247,14 +243,13 @@ function actualizarCifras() {
   contenedor.querySelector(".resumen-cifras").innerHTML = html;
   contenedor.querySelector(".barra-total-monto").textContent = formatearPrecio(r.total);
 
-  // Si el carrito ya llega al envío gratis, la tarjeta del estándar lo muestra.
   const valorEstandar = contenedor.querySelector('input[value="estandar"]').closest(".opcion").querySelector(".opcion-valor");
   const estandarGratis = r.faltaParaEnvioGratis === 0;
   valorEstandar.textContent = estandarGratis ? "Gratis" : formatearPrecio(ENVIOS.estandar.costo);
   valorEstandar.classList.toggle("opcion-valor-exito", estandarGratis);
 }
 
-// Cambiar el envío o el medio de pago recalcula al instante.
+// ===== Eventos =====
 contenedor.addEventListener("change", (evento) => {
   const opcion = evento.target.closest("[data-eleccion]");
   if (!opcion) {
@@ -285,15 +280,12 @@ function finalizarCompra() {
     `Pagaste ${formatearPrecio(r.total)} ${formaDePago}. Te enviamos el detalle del pedido a ${usuario.email}.`
   );
 
-  // El botón estaba abajo: se sube hasta el mensaje y se le pasa el foco
-  // para que también lo lea un lector de pantalla.
   const titulo = contenedor.querySelector("h2");
   titulo.tabIndex = -1;
   titulo.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Un solo listener para todos los botones del carrito (delegación de eventos).
 contenedor.addEventListener("click", (evento) => {
   const boton = evento.target.closest("[data-accion]");
   if (!boton) {
@@ -330,8 +322,6 @@ contenedor.addEventListener("click", (evento) => {
   enfocarDespuesDeCambio(id, accion);
 });
 
-// Al redibujar se pierde el foco: lo devolvemos al mismo botón (o al título
-// si el producto se eliminó) para que se pueda seguir usando con teclado.
 function enfocarDespuesDeCambio(id, accion) {
   const boton = contenedor.querySelector(`[data-id="${id}"] [data-accion="${accion}"]`);
   if (boton && !boton.disabled) {

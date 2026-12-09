@@ -7,10 +7,8 @@ import { verPendiente } from "./utils/carrito.js";
 const formulario = document.querySelector(".caja-form form");
 const parametros = new URLSearchParams(window.location.search);
 
-// Página a la que se vuelve después de ingresar (por ejemplo, el carrito).
 const volver = existePagina(parametros.get("volver")) ? parametros.get("volver") : "home";
 
-// Si viene del registro, se confirma que la cuenta se creó y el email ya queda completo.
 const emailRegistrado = sessionStorage.getItem("nodo-email-registrado");
 if (emailRegistrado) {
   sessionStorage.removeItem("nodo-email-registrado");
@@ -19,7 +17,6 @@ if (emailRegistrado) {
   formulario.password.focus();
 }
 
-// Recuadro con un mensaje arriba del formulario.
 function mostrarNota(texto) {
   const nota = document.createElement("p");
   nota.className = "mb-5 rounded-[10px] border border-acento/20 bg-acento-suave px-4 py-3 text-sm leading-snug text-texto";
@@ -28,26 +25,22 @@ function mostrarNota(texto) {
   formulario.before(nota);
 }
 
-// Si viene de "Cerrar sesión", se le confirma que salió.
 if (sessionStorage.getItem("nodo-sesion-cerrada")) {
   sessionStorage.removeItem("nodo-sesion-cerrada");
   mostrarNota("Cerraste sesión. Podés volver a ingresar cuando quieras o seguir recorriendo la tienda.");
 }
 
-// Si llegó acá por tocar "Agregar al carrito" sin sesión, se le explica por qué.
 const pendiente = verPendiente();
 if (pendiente) {
   mostrarNota(`Iniciá sesión para agregar ${pendiente.producto.nombre} al carrito. Apenas entres, lo sumamos.`);
 }
 
-// El link a "Registrate" conserva la página de destino.
 if (volver !== "home") {
   document.querySelector(".pie-form a").href = rutaDePagina("registro", { volver });
 }
 
 const validarTodo = activarValidaciones(formulario, {
   email: reglas.email,
-  // En el login solo se pide que no esté vacía: el formato se controla al registrarse.
   password: (valor) => (valor ? "" : "Ingresá tu contraseña.")
 });
 

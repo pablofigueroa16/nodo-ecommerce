@@ -16,7 +16,6 @@ function guardarUsuarios(usuarios) {
   localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuarios));
 }
 
-// Convierte la contraseña en un hash SHA-256 (texto hexadecimal).
 export async function hashearPassword(password) {
   const bytes = new TextEncoder().encode(password);
   const hash = await crypto.subtle.digest("SHA-256", bytes);
@@ -35,14 +34,12 @@ export function buscarPorDni(dni) {
   return obtenerUsuarios().find((usuario) => usuario.dni === dni) ?? null;
 }
 
-// Guarda el usuario nuevo con el hash de su contraseña.
 export async function registrarUsuario({ password, ...datos }) {
   const usuarios = obtenerUsuarios();
   usuarios.push({ ...datos, passwordHash: await hashearPassword(password) });
   guardarUsuarios(usuarios);
 }
 
-// Devuelve el usuario si el email y la contraseña coinciden, o un motivo de error.
 export async function verificarCredenciales(email, password) {
   const usuario = buscarUsuario(email);
 

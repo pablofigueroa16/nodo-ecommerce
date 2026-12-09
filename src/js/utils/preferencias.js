@@ -7,7 +7,6 @@
 // que se dibuje la página, para que no se vea un parpadeo del tema claro.
 const CLAVE_TEMA = "nodo-tema";
 
-// Tema que se está mostrando ahora.
 export function obtenerTemaActual() {
   return document.documentElement.dataset.tema === "oscuro" ? "oscuro" : "claro";
 }

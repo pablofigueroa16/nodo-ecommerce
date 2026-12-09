@@ -30,7 +30,6 @@ function porcentaje(monto, valor) {
   return Math.round((monto * valor) / 100);
 }
 
-// Subtotal de un producto del carrito, con el descuento por cantidad si aplica.
 export function calcularItem(item) {
   const bruto = item.precio * item.cantidad;
   const conDescuento = item.cantidad >= DESCUENTO_POR_CANTIDAD.minimo;
@@ -38,7 +37,6 @@ export function calcularItem(item) {
   return { bruto, descuento, neto: bruto - descuento };
 }
 
-// Costo del envío elegido. El estándar es gratis si se llega al mínimo.
 export function calcularEnvio(envioId, productos) {
   const envio = ENVIOS[envioId] ?? ENVIOS.estandar;
   if (envioId === "estandar" && productos >= ENVIO_GRATIS_DESDE) {
@@ -47,7 +45,6 @@ export function calcularEnvio(envioId, productos) {
   return envio.costo;
 }
 
-// Resumen completo del carrito según el envío y el medio de pago elegidos.
 export function calcularResumen(carrito, envioId = "estandar", pagoId = "credito") {
   const pago = PAGOS[pagoId] ?? PAGOS.credito;
   const items = carrito.map(calcularItem);
@@ -60,7 +57,6 @@ export function calcularResumen(carrito, envioId = "estandar", pagoId = "credito
   const envio = calcularEnvio(envioId, productos);
   const faltaParaEnvioGratis = Math.max(ENVIO_GRATIS_DESDE - productos, 0);
 
-  // El recargo o descuento del medio de pago se calcula sobre productos + envío.
   const ajustePago = porcentaje(productos + envio, pago.ajuste);
   const total = productos + envio + ajustePago;
 
@@ -74,9 +70,7 @@ export function calcularResumen(carrito, envioId = "estandar", pagoId = "credito
     ajustePago,
     total,
     cuotas: pago.cuotas,
-    // Se redondea a centavos para que cuotas × valor dé exactamente el total.
     valorCuota: Math.round((total / pago.cuotas) * 100) / 100,
-    // Los precios ya incluyen IVA: esta es la parte del total que corresponde al impuesto.
     ivaIncluido: Math.round(total - total / (1 + IVA / 100))
   };
 }

@@ -5,7 +5,6 @@ import { formatearPrecio } from "../utils/formato.js";
 import { agregarAlCarrito, guardarPendiente, CANTIDAD_MINIMA, CANTIDAD_MAXIMA } from "../utils/carrito.js";
 import { mostrarAviso } from "./aviso.js";
 
-// Mensaje después de agregar: cuántas unidades, o que se llegó al máximo.
 export function avisarAgregado(producto, cantidad, enCarrito) {
   const unidades = cantidad === 1 ? "1 unidad" : `${cantidad} unidades`;
 
@@ -16,9 +15,6 @@ export function avisarAgregado(producto, cantidad, enCarrito) {
   }
 }
 
-// nivelTitulo: en una categoría las cards van debajo del h1, así que su título
-// es h2; en el home van debajo del h2 de cada sección, así que es h3.
-// Valor de cada cuota, con centavos (igual que en el carrito).
 function redondearCuota(precio, cuotas) {
   return Math.round((precio / cuotas) * 100) / 100;
 }
@@ -76,8 +72,6 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
   });
 
   botonAgregar.addEventListener("click", () => {
-    // Solo un usuario logueado puede agregar al carrito. Si no hay sesión,
-    // se guarda lo que eligió y se lo lleva al login; al volver se agrega solo.
     if (!haySesion()) {
       guardarPendiente(producto, cantidad);
       botonAgregar.disabled = true;

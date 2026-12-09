@@ -8,7 +8,7 @@ import Migas from "../../components/Migas.astro";
   <h1>Componentes</h1>
   <p class="bajada">Placas, memorias y almacenamiento para armar o mejorar tu PC.</p>
 
-  <!-- Cantidad de productos y orden: los arma categoria.js -->
+  <!-- Orden -->
   <div class="barra-orden" hidden>
     <p class="barra-orden-cantidad" aria-live="polite"></p>
     <div class="campo-orden">
@@ -22,7 +22,7 @@ import Migas from "../../components/Migas.astro";
     </div>
   </div>
 
-  <!-- Las cards se cargan desde data/productos.json -->
+  <!-- Productos (categoria.js) -->
   <div class="grilla" data-categoria="componentes"></div>
 
   <Fragment slot="scripts">

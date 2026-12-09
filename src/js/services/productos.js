@@ -1,6 +1,5 @@
 import { rutaDesdeRaiz } from "../utils/rutas.js";
 
-// Trae el catálogo completo desde el archivo JSON.
 export async function obtenerProductos() {
   const respuesta = await fetch(rutaDesdeRaiz("data/productos.json"));
 

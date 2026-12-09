@@ -15,7 +15,6 @@ if (footer) {
   renderFooter(footer);
 }
 
-// Si el usuario tocó "Agregar" sin sesión y ya inició sesión, se agrega ahora.
 if (haySesion()) {
   const pendiente = tomarPendiente();
   if (pendiente) {

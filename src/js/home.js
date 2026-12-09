@@ -7,7 +7,6 @@ import { rutaDesdeRaiz, rutaDePagina } from "./utils/rutas.js";
 import { formatearPrecio } from "./utils/formato.js";
 import { PAGOS } from "./utils/calculos.js";
 
-// Cuántos productos de cada categoría se muestran en el home.
 const PRODUCTOS_POR_CATEGORIA = 4;
 
 const contenedor = document.querySelector("#destacados");
@@ -45,7 +44,6 @@ function crearSeccion(categoria, productos) {
   return seccion;
 }
 
-// Tarjeta del producto destacado dentro del hero (id en data-destacado).
 function mostrarProductoDelHero(productos) {
   const caja = document.querySelector(".hero-producto");
   const producto = productos.find((p) => p.id === Number(caja.dataset.destacado));

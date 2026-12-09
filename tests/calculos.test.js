@@ -3,7 +3,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calcularItem, calcularResumen } from "../src/js/utils/calculos.js";
 
-// 3 mouses de $ 48.000 (con 10 % off) + 1 teclado de $ 92.000
 const carrito = [
   { precio: 48000, cantidad: 3 },
   { precio: 92000, cantidad: 1 }

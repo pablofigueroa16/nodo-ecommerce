@@ -4,9 +4,7 @@ import { mostrarAviso } from "./aviso.js";
 import { salir } from "./navbar.js";
 import { obtenerUsuario } from "../utils/sesion.js";
 
-// Footer maquetado con clases de Tailwind (grid, flex, colores de Nodo).
-// Se inyecta con JS en todas las páginas, igual que el navbar.
-
+// ===== Estilos (Tailwind) =====
 const CLASE_TITULO = "mt-0 mb-3 text-xs font-semibold uppercase tracking-[0.08em] text-texto";
 const CLASE_LINK = "text-texto-suave no-underline transition-colors hover:text-acento-texto";
 
@@ -16,15 +14,13 @@ function crearLista(lista) {
     .join("");
 }
 
-// Datos de contacto de la tienda. Son de ejemplo: Nodo es una tienda ficticia
-// (el dominio .example está reservado y no pertenece a nadie).
+// ===== Contacto y redes =====
 const CONTACTO = {
   email: "hola@nodo.example",
   horario: "Lunes a viernes de 9 a 18 h",
   envios: "Envíos a todo el país"
 };
 
-// Redes de ejemplo: no hay cuentas reales, así que al tocarlas se avisa.
 const REDES = [
   {
     nombre: "Instagram",
@@ -68,6 +64,7 @@ function activarRedes(contenedor) {
   });
 }
 
+// ===== Newsletter =====
 function crearNewsletter() {
   return `
     <form class="footer-newsletter flex flex-col gap-3" novalidate>
@@ -86,7 +83,6 @@ function crearNewsletter() {
   `;
 }
 
-// Validación simple del email del newsletter, con el mensaje debajo del campo.
 function activarNewsletter(contenedor) {
   const formulario = contenedor.querySelector(".footer-newsletter");
   const mensaje = formulario.querySelector(".footer-newsletter-mensaje");
@@ -111,8 +107,7 @@ function activarNewsletter(contenedor) {
   });
 }
 
-// Con sesión iniciada no tiene sentido ofrecer "Iniciar sesión" y "Crear cuenta":
-// se muestra el carrito y el botón para salir, igual que en el navbar.
+// ===== Render del footer =====
 function crearCuenta(usuario) {
   if (usuario) {
     return `

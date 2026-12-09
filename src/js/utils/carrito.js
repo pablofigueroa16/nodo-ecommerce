@@ -4,7 +4,6 @@
 // "carrito:cambio" para que el navbar actualice el contador.
 const CLAVE_CARRITO = "nodo-carrito";
 
-// Hasta el IEFI el carrito vivía en localStorage: se borra lo que haya quedado.
 localStorage.removeItem(CLAVE_CARRITO);
 
 export const CANTIDAD_MINIMA = 1;
@@ -27,8 +26,6 @@ function limitar(cantidad) {
   return Math.min(Math.max(cantidad, CANTIDAD_MINIMA), CANTIDAD_MAXIMA);
 }
 
-// Suma el producto al carrito. Si ya estaba, acumula la cantidad sin pasar
-// el máximo. Devuelve la cantidad que quedó en el carrito.
 export function agregarAlCarrito(producto, cantidad) {
   const carrito = obtenerCarrito();
   const item = carrito.find((item) => item.id === producto.id);
@@ -73,17 +70,13 @@ export function contarUnidades(carrito = obtenerCarrito()) {
   return carrito.reduce((total, item) => total + item.cantidad, 0);
 }
 
-
 // ===== Producto pendiente =====
-// Si alguien sin sesión toca "Agregar", se guarda lo que eligió hasta que
-// inicie sesión (sessionStorage: dura lo que la pestaña).
 const CLAVE_PENDIENTE = "nodo-agregar-pendiente";
 
 export function guardarPendiente(producto, cantidad) {
   sessionStorage.setItem(CLAVE_PENDIENTE, JSON.stringify({ producto, cantidad }));
 }
 
-// Devuelve el pendiente sin borrarlo (para mostrarlo en el login).
 export function verPendiente() {
   try {
     return JSON.parse(sessionStorage.getItem(CLAVE_PENDIENTE));
@@ -92,7 +85,6 @@ export function verPendiente() {
   }
 }
 
-// Devuelve el pendiente (si hay) y lo borra.
 export function tomarPendiente() {
   try {
     const pendiente = JSON.parse(sessionStorage.getItem(CLAVE_PENDIENTE));

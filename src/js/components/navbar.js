@@ -4,6 +4,7 @@ import { obtenerUsuario, cerrarSesion } from "../utils/sesion.js";
 import { contarUnidades, vaciarCarrito } from "../utils/carrito.js";
 import { obtenerTemaActual, alternarTema } from "../utils/preferencias.js";
 
+// ===== Íconos =====
 const ICONO_CARRITO = `
   <svg class="icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
     <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.76L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -22,11 +23,11 @@ const ICONOS_TEMA = `
   </svg>
 `;
 
+// ===== Tema claro / oscuro =====
 function crearBotonTema() {
   return `<button class="btn-tema" type="button">${ICONOS_TEMA}</button>`;
 }
 
-// El texto del botón dice a qué tema se pasa; aria-pressed indica si el oscuro está activo.
 function actualizarBotonTema(boton) {
   const oscuro = obtenerTemaActual() === "oscuro";
   const texto = oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
@@ -42,6 +43,7 @@ function activarBotonTema(contenedor) {
   document.addEventListener("tema:cambio", () => actualizarBotonTema(boton));
 }
 
+// ===== Partes del navbar =====
 function crearMarca() {
   return `
     <a class="marca" href="${rutaDePagina("home")}" aria-label="Nodo, ir al inicio">
@@ -71,8 +73,6 @@ function crearLinkCarrito() {
   `;
 }
 
-// En celular el menú queda cerrado: este acceso al carrito, con su contador,
-// se ve siempre al lado de la hamburguesa (en computadora se oculta).
 function crearCarritoMovil() {
   return `
     <a class="carrito-movil" href="${rutaDePagina("carrito")}">
@@ -124,6 +124,7 @@ function crearNavbarCompleto(usuario) {
   `;
 }
 
+// ===== Contador, sesión y render =====
 function actualizarContadorCarrito(contenedor) {
   const unidades = contarUnidades();
   contenedor.querySelectorAll(".carrito-cantidad").forEach((contador) => {
@@ -135,12 +136,9 @@ function actualizarContadorCarrito(contenedor) {
   });
 }
 
-// Cierra la sesión. Se usa en el navbar y en el footer.
 export function salir() {
-  // El carrito dura lo que la sesión: al salir, se vacía.
   vaciarCarrito();
   cerrarSesion();
-  // Al salir se va al login (lo pide la consigna), con un aviso de que se cerró la sesión.
   sessionStorage.setItem("nodo-sesion-cerrada", "1");
   window.location.href = rutaDePagina("login");
 }
@@ -157,7 +155,6 @@ export function renderNavbar(contenedor) {
   activarBotonTema(contenedor);
 
   if (usuario) {
-    // El nombre lo escribió el usuario: se inserta como texto, no como HTML.
     contenedor.querySelector(".saludo strong").textContent = usuario.nombre;
     contenedor.querySelector(".btn-logout").addEventListener("click", salir);
   }

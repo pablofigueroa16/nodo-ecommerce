@@ -6,7 +6,7 @@
   /* ===== Colores ===== */
   --acento: #1f4bff;
   --acento-oscuro: #1535cc;
-  --acento-texto: var(--acento); /* azul para texto y links */
+  --acento-texto: var(--acento);
   --acento-suave: #ebf0ff;
   --acento-profundo: #0b1a66;
   --anillo-foco: rgba(31, 75, 255, 0.18);
@@ -36,7 +36,7 @@
   --exito-suave: #e7f5ec;
   --error-foco: rgba(198, 40, 40, 0.16);
 
-  /* ===== Tipografia ===== */
+  /* ===== Tipografía ===== */
   --fuente-texto: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --fuente-titulos: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
 
@@ -57,15 +57,13 @@
 }
 
 /* ===== Tema oscuro ===== */
-/* Mismos nombres de variables, otros valores. Como todo el sitio (y las clases
-   de Tailwind) usa estas variables, alcanza con cambiarlas acá. */
 
 :root[data-tema="oscuro"] {
   color-scheme: dark;
 
-  --acento: #4361f5; /* fondo de botones: oscuro para que el texto blanco contraste */
+  --acento: #4361f5;
   --acento-oscuro: #3450e0;
-  --acento-texto: #8ea2ff; /* texto y links: claro para contrastar con el fondo oscuro */
+  --acento-texto: #8ea2ff;
   --acento-suave: rgba(77, 107, 255, 0.16);
   --anillo-foco: rgba(110, 138, 255, 0.35);
   --acento-brillo: rgba(77, 107, 255, 0.22);
@@ -114,9 +112,7 @@ h3 {
   letter-spacing: -0.02em;
 }
 
-/* ===== Footer oscuro =====
-   El footer es oscuro en los dos temas. Las clases de Tailwind usan las
-   variables de color, así que alcanza con redefinirlas dentro del footer. */
+/* ===== Footer oscuro ===== */
 
 body > footer {
   color-scheme: dark;
@@ -267,7 +263,7 @@ body > footer {
   color: var(--fondo);
 }
 
-/* Botón de tema claro / oscuro */
+/* ----- Botón de tema ----- */
 .btn-tema {
   display: inline-flex;
   align-items: center;
@@ -292,7 +288,6 @@ body > footer {
   margin-left: auto;
 }
 
-/* Se muestra la luna en el tema claro (para pasar a oscuro) y el sol en el oscuro */
 .btn-tema .icono-sol,
 [data-tema="oscuro"] .btn-tema .icono-luna {
   display: none;
@@ -314,7 +309,7 @@ body > footer {
   font-weight: 600;
 }
 
-/* Acceso al carrito que solo se ve en celular, al lado de la hamburguesa */
+/* ----- Carrito en celular ----- */
 .carrito-movil {
   display: none;
   position: relative;
@@ -364,7 +359,7 @@ body > footer {
 
 .saludo strong {
   display: inline-block;
-  max-width: 12ch; /* un nombre muy largo se corta con "…" para no romper el navbar */
+  max-width: 12ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -387,7 +382,7 @@ body > footer {
 }
 
 .menu-toggle {
-  display: none; /* solo existe en celular (ver Responsive) */
+  display: none;
   position: absolute;
   width: 1px;
   height: 1px;
@@ -532,7 +527,6 @@ h1 {
 }
 
 .btn-primario {
-  /* Va sobre el azul del hero: blanco en los dos temas */
   background-color: var(--texto-invertido);
   color: var(--acento-oscuro);
 }
@@ -559,7 +553,7 @@ h1 {
   font-weight: 600;
 }
 
-/* Hero en dos columnas: texto a la izquierda y producto destacado a la derecha */
+/* ----- Hero con producto destacado ----- */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -728,7 +722,6 @@ h1 {
   border-radius: var(--radio-md);
 }
 
-/* Botón naranja: más oscuro que el naranja de marca para que el texto blanco contraste */
 .btn-accion.btn-naranja {
   display: inline-flex;
   align-items: center;
@@ -748,13 +741,12 @@ h1 {
   gap: 24px;
 }
 
-/* Las 5 categorías del home entran en una sola fila en escritorio */
 .grilla-categorias {
   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
   gap: 20px;
 }
 
-/* ===== Tarjeta de categoria (home) ===== */
+/* ===== Tarjeta de categoría (home) ===== */
 
 .tarjeta {
   display: flex;
@@ -844,7 +836,7 @@ a.tarjeta:hover .tarjeta-foto img {
 .producto-foto img {
   display: block;
   width: 100%;
-  height: auto; /* sin esto, el height="300" del HTML le gana al aspect-ratio */
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   transition: transform var(--transicion-lenta);
@@ -955,7 +947,7 @@ a.tarjeta:hover .tarjeta-foto img {
   color: var(--exito);
 }
 
-/* Etiqueta chica (envío gratis, descuentos) */
+/* ----- Chips ----- */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1243,7 +1235,7 @@ a.tarjeta:hover .tarjeta-foto img {
   color: var(--exito);
 }
 
-/* Total fijo abajo: solo en celular (ver Responsive) */
+/* ----- Total fijo (celular) ----- */
 .barra-total {
   display: none;
 }
@@ -1313,8 +1305,6 @@ a.tarjeta:hover .tarjeta-foto img {
   text-align: right;
 }
 
-/* El precio sin descuento va en su propia línea, así el "$" nunca queda
-   separado del número. */
 .item-tachado {
   display: block;
   font-weight: 500;
@@ -1394,7 +1384,7 @@ a.tarjeta:hover .tarjeta-foto img {
   color: var(--texto);
 }
 
-/* Selects de envío y medio de pago */
+/* ----- Campos del resumen ----- */
 .campo-resumen {
   margin-bottom: 14px;
 }
@@ -1438,7 +1428,7 @@ a.tarjeta:hover .tarjeta-foto img {
   color: var(--texto);
 }
 
-/* Barra de avance hacia el envío gratis */
+/* ----- Barra de envío gratis ----- */
 .envio-gratis {
   margin: 14px 0 16px;
   padding: 12px 14px;
@@ -1675,7 +1665,7 @@ a.tarjeta:hover .tarjeta-foto img {
   box-shadow: 0 0 0 3px var(--anillo-foco);
 }
 
-/* Registro: caja más ancha, campos agrupados y en dos columnas */
+/* ----- Registro ----- */
 .caja-form-ancha {
   max-width: 620px;
 }
@@ -1813,7 +1803,7 @@ a.tarjeta:hover .tarjeta-foto img {
   color: var(--texto-suave);
 }
 
-/* Validaciones: borde rojo y mensaje debajo del campo con error */
+/* ----- Validaciones ----- */
 .campo input[aria-invalid="true"] {
   border-color: var(--error);
 }
@@ -1886,7 +1876,7 @@ a.tarjeta:hover .tarjeta-foto img {
   background-color: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: var(--radio-md);
-  scroll-margin-top: 110px; /* para que el navbar fijo no tape el título al ir a #privacidad */
+  scroll-margin-top: 110px;
 }
 
 .legales h2 {
@@ -1933,8 +1923,6 @@ main h1:focus {
 /* ===== Responsive ===== */
 
 @media (max-width: 1180px) {
-  /* En celular: logo, hamburguesa y tema en la primera fila (en el mismo orden
-     que el HTML, así el Tab sigue el orden visual); el menú se abre debajo. */
   .menu-toggle {
     display: block;
   }
@@ -2036,7 +2024,6 @@ main h1:focus {
     color: var(--secundario-oscuro);
   }
 
-  /* En celular el botón para comprar es el de la barra fija */
   .carrito-resumen .btn-enviar {
     display: none;
   }
@@ -2047,7 +2034,6 @@ main h1:focus {
     padding: 12px 22px;
   }
 
-  /* Deja lugar para que la barra no tape el final de la página */
   body:has(.barra-total) {
     padding-bottom: 80px;
   }
@@ -2075,7 +2061,6 @@ main h1:focus {
     grid-template-columns: 1fr;
   }
 
-  /* En celular, beneficios y categorías de a dos por fila */
   .beneficios {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -2179,7 +2164,5 @@ main h1:focus {
   .caja-form h1 {
     font-size: 24px;
   }
-
-
 
 }
