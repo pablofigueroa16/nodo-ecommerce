@@ -98,6 +98,7 @@ nodo-ecommerce/
 │   │   └── Base.astro      <head>, navbar, main y footer comunes a todas las páginas
 │   ├── pages/
 │   │   ├── index.astro     Página de inicio (home)        → index.html
+│   │   ├── 404.astro       Página para direcciones que no existen → 404.html
 │   │   └── pages/
 │   │       ├── login.astro       Inicio de sesión          → pages/login.html
 │   │       ├── registro.astro    Registro de usuario       → pages/registro.html
@@ -253,7 +254,7 @@ cantidad, el envío o el medio de pago:
 | Envío | Retiro gratis, estándar $ 8.500 o express $ 15.000 |
 | Envío gratis | El estándar es gratis desde $ 300.000 en productos, con una barra que muestra cuánto falta |
 | Medio de pago | Transferencia −5 %, crédito en 1 pago o 3 cuotas sin interés, 6 cuotas +10 %, 12 cuotas +25 % (sobre productos + envío) |
-| Cuotas | total ÷ cantidad de cuotas |
+| Cuotas | total ÷ cantidad de cuotas, con centavos para que la suma dé exacto el total |
 | IVA incluido | total − total ÷ 1,21 |
 
 El envío y el medio de pago elegidos se guardan en `sessionStorage`
@@ -278,7 +279,7 @@ apenas se corrige y, al enviar, el foco va al primer campo con error.
 | Campo | Regla |
 |---|---|
 | Nombre, apellido, localidad | Obligatorio, al menos 2 letras, sin números |
-| DNI | 7 u 8 números, sin puntos |
+| DNI | 7 u 8 números (acepta puntos y los quita al guardar); no puede empezar con 0 |
 | Fecha de nacimiento | No puede ser futura y hay que ser mayor de 18 años |
 | Teléfono | Entre 8 y 13 números (acepta espacios y guiones) |
 | Email | Formato `nombre@dominio.ext` |
