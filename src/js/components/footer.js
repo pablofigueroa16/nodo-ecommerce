@@ -125,7 +125,7 @@ export function renderFooter(contenedor) {
   contenedor.className = "border-t border-borde bg-superficie px-7 pt-12 pb-6 text-sm text-texto-suave";
 
   contenedor.innerHTML = `
-    <div class="mx-auto mb-9 grid max-w-[1024px] gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.8fr]">
+    <div class="mx-auto mb-9 grid max-w-[1140px] gap-8 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.8fr]">
       <div class="sm:col-span-2 lg:col-span-1">
         <a class="marca" href="${rutaDePagina("home")}">
           <img class="logo" src="${rutaDesdeRaiz("img/logo.svg")}" alt="" width="28" height="28">
@@ -154,7 +154,7 @@ export function renderFooter(contenedor) {
       ${crearNewsletter()}
     </div>
 
-    <div class="mx-auto flex max-w-[1024px] flex-col gap-3 border-t border-borde pt-5 text-[13px] md:flex-row md:items-center md:justify-between">
+    <div class="mx-auto flex max-w-[1140px] flex-col gap-3 border-t border-borde pt-5 text-[13px] md:flex-row md:items-center md:justify-between">
       <p class="m-0 flex flex-wrap gap-x-3 gap-y-1">
         <span>Nodo &copy; ${anio}</span>
         <a class="${CLASE_LINK}" href="${rutaDePagina("legales")}#terminos">Términos y condiciones</a>

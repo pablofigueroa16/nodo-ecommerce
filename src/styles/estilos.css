@@ -437,9 +437,10 @@ body > footer {
 /* ===== Contenido ===== */
 
 main {
-  max-width: 1080px;
+  width: calc(100% - 32px);
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 40px 28px 64px;
+  padding: 40px 0 64px;
 }
 
 h1 {
@@ -837,7 +838,7 @@ a.tarjeta:hover .tarjeta-foto img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
   transition: transform var(--transicion-lenta);
 }
@@ -870,10 +871,18 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .producto-desc {
-  margin: 0 0 20px;
+  margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.55;
   color: var(--texto-suave);
+}
+
+.seccion-categoria .producto-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .producto-pie {
@@ -888,7 +897,7 @@ a.tarjeta:hover .tarjeta-foto img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .contador {
@@ -973,8 +982,12 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .btn-agregar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   flex: 1 1 auto;
-  padding: 9px 18px;
+  padding: 9px 14px;
   border: 1px solid var(--acento);
   border-radius: var(--radio-pildora);
   background-color: var(--acento);
@@ -2102,7 +2115,8 @@ main h1:focus {
   }
 
   main {
-    padding: 28px 16px 48px;
+    width: calc(100% - 24px);
+    padding: 28px 0 48px;
   }
 
   h1 {

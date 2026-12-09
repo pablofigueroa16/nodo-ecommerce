@@ -25,7 +25,7 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
 
   card.innerHTML = `
     <div class="producto-foto">
-      <img src="${rutaDesdeRaiz(producto.imagen)}" alt="${producto.alt}" loading="lazy" width="400" height="300">
+      <img src="${rutaDesdeRaiz(producto.imagen)}" alt="${producto.alt}" loading="lazy" width="600" height="400">
     </div>
     <div class="producto-cuerpo">
       <p class="producto-specs">${producto.specs}</p>
@@ -34,7 +34,7 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
       <div class="producto-pie">
         <div class="producto-precios">
           <span class="precio">${formatearPrecio(producto.precio)}</span>
-          <p class="producto-cuotas">${PAGOS.cuotas3.cuotas} cuotas sin interés de ${formatearPrecio(redondearCuota(producto.precio, PAGOS.cuotas3.cuotas))}</p>
+          <p class="producto-cuotas">${PAGOS.cuotas3.cuotas} x ${formatearPrecio(redondearCuota(producto.precio, PAGOS.cuotas3.cuotas))} sin interés</p>
           ${producto.precio >= ENVIO_GRATIS_DESDE ? '<p class="chip chip-exito">Envío gratis</p>' : ""}
         </div>
         <div class="producto-compra">
@@ -43,7 +43,10 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
             <span class="contador-valor" aria-live="polite">${CANTIDAD_MINIMA}</span>
             <button class="contador-btn" type="button" data-accion="sumar" aria-label="Sumar uno">+</button>
           </div>
-          <button class="btn-agregar" type="button">Agregar al carrito</button>
+          <button class="btn-agregar" type="button" aria-label="Agregar ${producto.nombre} al carrito">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.76L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></svg>
+            Agregar
+          </button>
         </div>
       </div>
     </div>
