@@ -1046,6 +1046,108 @@ a.tarjeta:hover .tarjeta-foto img {
   align-items: start;
 }
 
+.carrito-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+/* ===== Envío y medio de pago (tarjetas elegibles) ===== */
+
+.eleccion {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.eleccion legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.eleccion-pago {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  background-color: var(--superficie);
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion), box-shadow var(--transicion);
+}
+
+.opcion:hover {
+  border-color: var(--borde-hover);
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--acento);
+  background-color: var(--acento-suave);
+  box-shadow: inset 0 0 0 1px var(--acento);
+}
+
+.opcion:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--anillo-foco), inset 0 0 0 1px var(--acento);
+}
+
+.opcion input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--acento);
+}
+
+.opcion input:focus-visible {
+  outline: none;
+}
+
+.opcion-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.opcion-nombre {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.opcion-detalle {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.opcion-valor {
+  flex: none;
+  font-family: var(--fuente-titulos);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.opcion-valor-exito {
+  color: var(--exito);
+}
+
+/* Total fijo abajo: solo en celular (ver Responsive) */
+.barra-total {
+  display: none;
+}
+
 .carrito-lista {
   display: flex;
   flex-direction: column;
@@ -1700,6 +1802,53 @@ main h1:focus {
 @media (max-width: 860px) {
   .carrito {
     grid-template-columns: 1fr;
+  }
+
+  .barra-total {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--borde);
+    background-color: var(--superficie);
+    box-shadow: 0 -8px 24px rgba(15, 20, 36, 0.1);
+  }
+
+  .barra-total p {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--texto-suave);
+  }
+
+  .barra-total strong {
+    font-family: var(--fuente-titulos);
+    font-size: 22px;
+    color: var(--secundario-oscuro);
+  }
+
+  /* En celular el botón para comprar es el de la barra fija */
+  .carrito-resumen .btn-enviar {
+    display: none;
+  }
+
+  .barra-total .btn-enviar {
+    width: auto;
+    margin: 0;
+    padding: 12px 22px;
+  }
+
+  /* Deja lugar para que la barra no tape el final de la página */
+  body:has(.barra-total) {
+    padding-bottom: 80px;
   }
 
   .hero {

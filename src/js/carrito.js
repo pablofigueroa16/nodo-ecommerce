@@ -85,42 +85,60 @@ function crearSubtotal(item) {
   `;
 }
 
-function crearOpciones(lista, elegida, texto) {
+// Envío y medio de pago como tarjetas elegibles: cada una es un <label> con
+// un radio adentro, así se puede usar con mouse, con teclado (flechas) y con
+// lector de pantalla igual que un radio común.
+function crearOpciones(grupo, lista, elegida, describir) {
   return Object.entries(lista)
-    .map(([id, opcion]) => `<option value="${id}"${id === elegida ? " selected" : ""}>${texto(opcion)}</option>`)
+    .map(([id, opcion]) => {
+      const { detalle, valor, claseValor = "" } = describir(opcion, id);
+      return `
+        <label class="opcion">
+          <input type="radio" name="${grupo}" value="${id}" data-eleccion="${grupo}"${id === elegida ? " checked" : ""}>
+          <span class="opcion-texto">
+            <span class="opcion-nombre">${opcion.nombre}</span>
+            ${detalle ? `<span class="opcion-detalle">${detalle}</span>` : ""}
+          </span>
+          <span class="opcion-valor ${claseValor}">${valor}</span>
+        </label>
+      `;
+    })
     .join("");
 }
 
-function textoEnvio(envio) {
-  return envio.costo === 0 ? `${envio.nombre} (gratis)` : `${envio.nombre} (${envio.detalle}): ${formatearPrecio(envio.costo)}`;
+function describirEnvio(envio, id) {
+  if (envio.costo === 0) {
+    return { detalle: "Lo retirás cuando esté listo", valor: "Gratis", claseValor: "opcion-valor-exito" };
+  }
+  const extra = id === "estandar" ? ` · gratis desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}` : "";
+  return { detalle: `${envio.detalle}${extra}`, valor: formatearPrecio(envio.costo) };
 }
 
-function textoPago(pago) {
-  if (pago.ajuste < 0) return `${pago.nombre}: ${-pago.ajuste} % de descuento`;
-  if (pago.ajuste > 0) return `${pago.nombre}: ${pago.ajuste} % de recargo`;
-  return pago.nombre;
+function describirPago(pago) {
+  const detalle = pago.cuotas > 1 ? `${pago.cuotas} pagos con crédito` : "";
+  if (pago.ajuste < 0) return { detalle: detalle || "Descuento sobre el total", valor: `−${-pago.ajuste} %`, claseValor: "opcion-valor-exito" };
+  if (pago.ajuste > 0) return { detalle, valor: `+${pago.ajuste} %` };
+  return { detalle, valor: "Sin recargo" };
+}
+
+function crearEleccion() {
+  const eleccion = obtenerEleccion();
+  return `
+    <fieldset class="eleccion">
+      <legend>Envío</legend>
+      ${crearOpciones("envio", ENVIOS, eleccion.envio, describirEnvio)}
+    </fieldset>
+    <fieldset class="eleccion eleccion-pago">
+      <legend>Medio de pago</legend>
+      ${crearOpciones("pago", PAGOS, eleccion.pago, describirPago)}
+    </fieldset>
+  `;
 }
 
 function crearResumen() {
-  const eleccion = obtenerEleccion();
-
   return `
     <aside class="carrito-resumen" aria-labelledby="titulo-resumen">
       <h2 id="titulo-resumen">Resumen</h2>
-
-      <div class="campo campo-resumen">
-        <label for="envio">Envío</label>
-        <select id="envio" name="envio" data-eleccion="envio">
-          ${crearOpciones(ENVIOS, eleccion.envio, textoEnvio)}
-        </select>
-      </div>
-
-      <div class="campo campo-resumen">
-        <label for="pago">Medio de pago</label>
-        <select id="pago" name="pago" data-eleccion="pago">
-          ${crearOpciones(PAGOS, eleccion.pago, textoPago)}
-        </select>
-      </div>
 
       <!-- Los números se calculan con utils/calculos.js y se actualizan al cambiar algo -->
       <div class="resumen-cifras" aria-live="polite"></div>
@@ -156,10 +174,17 @@ function mostrarCarrito() {
   }
 
   contenedor.innerHTML = `
-    <ul class="carrito-lista" aria-label="Productos en el carrito">
-      ${carrito.map(crearItem).join("")}
-    </ul>
+    <div class="carrito-principal">
+      <ul class="carrito-lista" aria-label="Productos en el carrito">
+        ${carrito.map(crearItem).join("")}
+      </ul>
+      ${crearEleccion()}
+    </div>
     ${crearResumen()}
+    <div class="barra-total">
+      <p><span>Total</span> <strong class="barra-total-monto"></strong></p>
+      <button class="btn-enviar" type="button" data-accion="comprar">Finalizar compra</button>
+    </div>
   `;
 
   actualizarCifras();
@@ -175,7 +200,7 @@ function fila(texto, monto, clase = "") {
 }
 
 // Recalcula y dibuja solo las cifras del resumen. Se llama al cambiar el envío
-// o el medio de pago, sin redibujar los selects (así no se pierde el foco).
+// o el medio de pago, sin redibujar las opciones (así no se pierde el foco).
 function actualizarCifras() {
   const eleccion = obtenerEleccion();
   const r = calcularResumen(obtenerCarrito(), eleccion.envio, eleccion.pago);
@@ -220,15 +245,22 @@ function actualizarCifras() {
   }
 
   contenedor.querySelector(".resumen-cifras").innerHTML = html;
+  contenedor.querySelector(".barra-total-monto").textContent = formatearPrecio(r.total);
+
+  // Si el carrito ya llega al envío gratis, la tarjeta del estándar lo muestra.
+  const valorEstandar = contenedor.querySelector('input[value="estandar"]').closest(".opcion").querySelector(".opcion-valor");
+  const estandarGratis = r.faltaParaEnvioGratis === 0;
+  valorEstandar.textContent = estandarGratis ? "Gratis" : formatearPrecio(ENVIOS.estandar.costo);
+  valorEstandar.classList.toggle("opcion-valor-exito", estandarGratis);
 }
 
 // Cambiar el envío o el medio de pago recalcula al instante.
 contenedor.addEventListener("change", (evento) => {
-  const select = evento.target.closest("[data-eleccion]");
-  if (!select) {
+  const opcion = evento.target.closest("[data-eleccion]");
+  if (!opcion) {
     return;
   }
-  guardarEleccion({ ...obtenerEleccion(), [select.dataset.eleccion]: select.value });
+  guardarEleccion({ ...obtenerEleccion(), [opcion.dataset.eleccion]: opcion.value });
   actualizarCifras();
 });
 
