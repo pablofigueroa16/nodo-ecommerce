@@ -9,12 +9,15 @@ interface Props {
   claseBody?: string;
   // "simple": solo el logo (login y registro).
   navbar?: "completo" | "simple";
+  // Para la página 404: GitHub Pages la muestra en cualquier dirección que no
+  // exista, así que las rutas relativas se toman desde la raíz del sitio con <base>.
+  conBase?: boolean;
 }
 
-const { titulo, claseBody, navbar = "completo" } = Astro.props;
+const { titulo, claseBody, navbar = "completo", conBase = false } = Astro.props;
 
 // Rutas relativas: "../" desde /pages, "./" desde la raíz.
-const raiz = Astro.url.pathname.includes("/pages/") ? "../" : "./";
+const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
 ---
 
 <!DOCTYPE html>
@@ -22,6 +25,7 @@ const raiz = Astro.url.pathname.includes("/pages/") ? "../" : "./";
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {conBase && <base href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}`}>}
   <title>{titulo}</title>
   <!-- Tema guardado (localStorage) o, si nunca eligió, el del sistema.
        Va en el <head> y sin procesar para aplicarse antes de dibujar la página. -->

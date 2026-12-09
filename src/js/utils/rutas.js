@@ -1,6 +1,8 @@
 import { paginas } from "../data/paginas.js";
 
-const raiz = window.location.pathname.includes("/pages/") ? "../" : "./";
+// Con <base> (página 404) las rutas ya salen desde la raíz del sitio.
+const conBase = document.querySelector("base") !== null;
+const raiz = !conBase && window.location.pathname.includes("/pages/") ? "../" : "./";
 
 export function rutaDesdeRaiz(ruta) {
   return raiz + ruta;
