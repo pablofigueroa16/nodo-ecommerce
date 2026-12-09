@@ -252,6 +252,13 @@ function finalizarCompra() {
     `¡Gracias por tu compra, ${usuario.nombre}!`,
     `Pagaste ${formatearPrecio(r.total)} ${formaDePago}. Te enviamos el detalle del pedido a ${usuario.email}.`
   );
+
+  // El botón estaba abajo: se sube hasta el mensaje y se le pasa el foco
+  // para que también lo lea un lector de pantalla.
+  const titulo = contenedor.querySelector("h2");
+  titulo.tabIndex = -1;
+  titulo.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Un solo listener para todos los botones del carrito (delegación de eventos).
