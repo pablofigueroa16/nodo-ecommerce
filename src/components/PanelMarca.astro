@@ -1,0 +1,33 @@
+---
+// Panel azul al lado del login y del registro: recuerda los beneficios.
+// Es decorativo: en celular se oculta y queda solo el formulario.
+import Icono from "./Icono.astro";
+import { ENVIO_GRATIS_DESDE, PAGOS } from "../js/utils/calculos.js";
+import { formatearPrecio } from "../js/utils/formato.js";
+
+interface Props {
+  titulo: string;
+  texto: string;
+}
+const { titulo, texto } = Astro.props;
+
+const beneficios = [
+  { icono: "truck", texto: `Envío gratis desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}` },
+  { icono: "credit-card", texto: `${PAGOS.cuotas3.cuotas} cuotas sin interés` },
+  { icono: "badge-percent", texto: `${-PAGOS.transferencia.ajuste} % off pagando por transferencia` }
+] as const;
+---
+
+<aside class="panel-marca" aria-label="Beneficios de tener una cuenta">
+  <p class="panel-marca-titulo">{titulo}</p>
+  <p class="panel-marca-texto">{texto}</p>
+  <ul>
+    {beneficios.map((b) => (
+      <li>
+        <span class="beneficio-icono"><Icono nombre={b.icono} tamano={20} /></span>
+        {b.texto}
+      </li>
+    ))}
+  </ul>
+  <img src="../img/notebook-gamer.webp" alt="" width="600" height="400" loading="lazy">
+</aside>

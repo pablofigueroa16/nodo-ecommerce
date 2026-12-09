@@ -1,8 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PanelMarca from "../../components/PanelMarca.astro";
 ---
 
 <Base titulo="Nodo | Iniciar sesión" claseBody="pagina-form" navbar="simple">
+  <div class="form-con-panel">
+  <PanelMarca titulo="Hola de nuevo." texto="Ingresá para seguir comprando. Lo que agregues al carrito te espera mientras dure la sesión." />
+
   <section class="caja-form">
     <p class="form-eyebrow">Cuenta</p>
     <h1>Iniciar sesión</h1>
@@ -27,6 +31,7 @@ import Base from "../../layouts/Base.astro";
       ¿No tenés cuenta? <a href="./registro.html">Registrate</a>
     </p>
   </section>
+  </div>
 
   <Fragment slot="scripts">
     <script>

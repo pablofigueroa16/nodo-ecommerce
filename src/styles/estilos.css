@@ -1663,6 +1663,107 @@ a.tarjeta:hover .tarjeta-foto img {
   max-width: 620px;
 }
 
+/* ===== Login y registro: panel de marca + formulario ===== */
+
+.form-con-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-lg);
+  background-color: var(--superficie);
+  box-shadow: var(--sombra-md);
+  overflow: hidden;
+}
+
+.form-con-panel .caja-form {
+  align-self: center;
+  border: 0;
+  box-shadow: none;
+}
+
+.panel-marca {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 48px 40px 0;
+  background:
+    radial-gradient(circle at 90% 10%, var(--secundario-brillo), transparent 40%),
+    linear-gradient(150deg, var(--acento) 0%, var(--acento-oscuro) 50%, var(--acento-profundo) 100%);
+  color: var(--texto-invertido);
+  overflow: hidden;
+}
+
+.panel-marca-titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.panel-marca-texto {
+  margin: 0;
+  color: var(--texto-invertido-suave);
+}
+
+.panel-marca ul {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-marca li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.panel-marca .beneficio-icono {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--texto-invertido);
+}
+
+.panel-marca img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radio-md) var(--radio-md) 0 0;
+  box-shadow: 0 -12px 40px rgba(5, 12, 50, 0.35);
+}
+
+@media (max-width: 860px) {
+  .form-con-panel {
+    display: block;
+    max-width: 620px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .panel-marca {
+    display: none;
+  }
+
+  .form-con-panel .caja-form {
+    border: 1px solid var(--borde);
+    box-shadow: var(--sombra-md);
+  }
+}
+
 .grupo-form {
   margin: 0 0 8px;
   padding: 0;
