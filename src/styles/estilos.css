@@ -114,6 +114,23 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+/* ===== Footer oscuro =====
+   El footer es oscuro en los dos temas. Las clases de Tailwind usan las
+   variables de color, así que alcanza con redefinirlas dentro del footer. */
+
+body > footer {
+  color-scheme: dark;
+  --superficie: #0a0e1a;
+  --fondo: #141a29;
+  --texto: #ffffff;
+  --texto-suave: #a9b1c4;
+  --placeholder: #7d869b;
+  --borde: #2a3247;
+  --acento: #4361f5;
+  --acento-oscuro: #3450e0;
+  --acento-texto: #a5b4ff;
+}
+
 /* ===== Barra de promociones ===== */
 
 .barra-promo {

@@ -96,17 +96,17 @@ function activarNewsletter(contenedor) {
     evento.preventDefault();
     const email = formulario.email.value.trim();
 
-    mensaje.classList.remove("text-red-600", "dark:text-red-400", "text-green-700", "dark:text-green-400");
+    mensaje.classList.remove("text-red-400", "text-green-400");
 
     if (!emailValido.test(email)) {
       mensaje.textContent = "Ingresá un email válido, por ejemplo nombre@mail.com.";
-      mensaje.classList.add("text-red-600", "dark:text-red-400");
+      mensaje.classList.add("text-red-400");
       formulario.email.focus();
       return;
     }
 
     mensaje.textContent = "¡Listo! Te vamos a escribir con las novedades.";
-    mensaje.classList.add("text-green-700", "dark:text-green-400");
+    mensaje.classList.add("text-green-400");
     formulario.reset();
   });
 }
