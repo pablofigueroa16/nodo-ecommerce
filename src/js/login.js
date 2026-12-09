@@ -10,10 +10,11 @@ const parametros = new URLSearchParams(window.location.search);
 // Página a la que se vuelve después de ingresar (por ejemplo, el carrito).
 const volver = existePagina(parametros.get("volver")) ? parametros.get("volver") : "home";
 
-// Si viene del registro, el email ya queda completo.
+// Si viene del registro, se confirma que la cuenta se creó y el email ya queda completo.
 const emailRegistrado = sessionStorage.getItem("nodo-email-registrado");
 if (emailRegistrado) {
   sessionStorage.removeItem("nodo-email-registrado");
+  mostrarNota("¡Listo, ya creaste tu cuenta! Ingresá tu contraseña para entrar.");
   formulario.email.value = emailRegistrado;
   formulario.password.focus();
 }
@@ -46,7 +47,8 @@ if (volver !== "home") {
 
 const validarTodo = activarValidaciones(formulario, {
   email: reglas.email,
-  password: reglas.requerido
+  // En el login solo se pide que no esté vacía: el formato se controla al registrarse.
+  password: (valor) => (valor ? "" : "Ingresá tu contraseña.")
 });
 
 formulario.addEventListener("submit", async (evento) => {
