@@ -1,0 +1,14 @@
+---
+// Migas de pan: Inicio › página actual.
+interface Props {
+  actual: string;
+}
+const { actual } = Astro.props;
+---
+
+<nav class="migas" aria-label="Migas de pan">
+  <ol>
+    <li><a href="../index.html">Inicio</a></li>
+    <li aria-current="page">{actual}</li>
+  </ol>
+</nav>

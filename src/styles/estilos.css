@@ -982,6 +982,89 @@ a.tarjeta:hover .tarjeta-foto img {
   border-color: var(--acento-oscuro);
 }
 
+/* ===== Categoría: migas de pan y orden ===== */
+
+.migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.migas li + li::before {
+  content: "›";
+  margin-right: 4px;
+  color: var(--placeholder);
+}
+
+.migas a {
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+
+.migas a:hover {
+  color: var(--acento-texto);
+  text-decoration: underline;
+}
+
+.migas [aria-current] {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.barra-orden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -12px 0 20px;
+}
+
+.barra-orden[hidden] {
+  display: none;
+}
+
+.barra-orden-cantidad {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.campo-orden {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.campo-orden label {
+  color: var(--texto-suave);
+}
+
+.campo-orden select {
+  padding: 9px 36px 9px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pildora);
+  background-color: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.campo-orden select:focus-visible {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--anillo-foco);
+}
+
 /* ===== Secciones de productos (home) ===== */
 
 .seccion-categoria {

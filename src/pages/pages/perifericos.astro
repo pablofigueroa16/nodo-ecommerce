@@ -1,10 +1,26 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Migas from "../../components/Migas.astro";
 ---
 
 <Base titulo="Nodo | Periféricos">
+  <Migas actual="Periféricos" />
   <h1>Periféricos</h1>
   <p class="bajada">Todo lo que conectás a tu equipo: teclados, mouses y monitores.</p>
+
+  <!-- Cantidad de productos y orden: los arma categoria.js -->
+  <div class="barra-orden" hidden>
+    <p class="barra-orden-cantidad" aria-live="polite"></p>
+    <div class="campo-orden">
+      <label for="orden">Ordenar por</label>
+      <select id="orden">
+        <option value="destacados">Destacados</option>
+        <option value="menor">Menor precio</option>
+        <option value="mayor">Mayor precio</option>
+        <option value="nombre">Nombre (A-Z)</option>
+      </select>
+    </div>
+  </div>
 
   <!-- Las cards se cargan desde data/productos.json -->
   <div class="grilla" data-categoria="perifericos"></div>
