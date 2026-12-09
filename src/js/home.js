@@ -4,6 +4,8 @@ import { crearCard } from "./components/card.js";
 import { crearEstado } from "./components/estado.js";
 import { obtenerUsuario } from "./utils/sesion.js";
 import { rutaDesdeRaiz, rutaDePagina } from "./utils/rutas.js";
+import { formatearPrecio } from "./utils/formato.js";
+import { PAGOS } from "./utils/calculos.js";
 
 // Cuántos productos de cada categoría se muestran en el home.
 const PRODUCTOS_POR_CATEGORIA = 4;
@@ -43,11 +45,40 @@ function crearSeccion(categoria, productos) {
   return seccion;
 }
 
+// Tarjeta del producto destacado dentro del hero (id en data-destacado).
+function mostrarProductoDelHero(productos) {
+  const caja = document.querySelector(".hero-producto");
+  const producto = productos.find((p) => p.id === Number(caja.dataset.destacado));
+  const categoria = categorias.find((c) => c.id === producto?.categoria);
+  if (!producto || !categoria) {
+    return;
+  }
+
+  const cuotas = PAGOS.cuotas3.cuotas;
+  caja.innerHTML = `
+    <img src="${rutaDesdeRaiz(producto.imagen)}" alt="${producto.alt}" width="600" height="400">
+    <p class="chip chip-destacado">Destacado</p>
+    <div class="hero-producto-datos">
+      <div>
+        <p class="hero-producto-nombre">${producto.nombre}</p>
+        <p class="hero-producto-specs">${producto.specs}</p>
+      </div>
+      <div class="hero-producto-precio">
+        <span class="precio">${formatearPrecio(producto.precio)}</span>
+        <span>${cuotas} x ${formatearPrecio(Math.round((producto.precio / cuotas) * 100) / 100)}</span>
+      </div>
+    </div>
+    <a class="hero-producto-link" href="${rutaDesdeRaiz(categoria.ruta)}">Ver en ${categoria.titulo} <span aria-hidden="true">&rarr;</span></a>
+  `;
+  caja.hidden = false;
+}
+
 async function mostrarDestacados() {
   contenedor.replaceChildren(crearEstado("Cargando productos…"));
 
   try {
     const productos = await obtenerProductos();
+    mostrarProductoDelHero(productos);
 
     const secciones = categorias.map((categoria) => {
       const destacados = productos

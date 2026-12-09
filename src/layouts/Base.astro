@@ -3,6 +3,8 @@
 // El navbar y el footer llegan vacíos y los completa el JS
 // (src/js/components/navbar.js y footer.js) en el navegador.
 import "../styles/global.css";
+import { ENVIO_GRATIS_DESDE, PAGOS, DESCUENTO_POR_CANTIDAD } from "../js/utils/calculos.js";
+import { formatearPrecio } from "../js/utils/formato.js";
 
 interface Props {
   titulo: string;
@@ -45,6 +47,13 @@ const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 </head>
 <body class={claseBody}>
+
+  <!-- Barra de promociones: los valores salen de las reglas del carrito (calculos.js) -->
+  <p class="barra-promo">
+    Envío gratis desde {formatearPrecio(ENVIO_GRATIS_DESDE)}
+    <span class="barra-promo-extra"><span aria-hidden="true">·</span> {PAGOS.cuotas3.cuotas} cuotas sin interés</span>
+    <span class="barra-promo-extra"><span aria-hidden="true">·</span> {DESCUENTO_POR_CANTIDAD.porcentaje} % off llevando {DESCUENTO_POR_CANTIDAD.minimo} unidades</span>
+  </p>
 
   <!-- Navbar: lo arma src/js/components/navbar.js -->
   <header class="navbar" data-variante={navbar === "simple" ? "simple" : undefined}></header>

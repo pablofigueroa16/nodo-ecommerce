@@ -1,10 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icono from "../components/Icono.astro";
+import { ENVIO_GRATIS_DESDE, PAGOS, DESCUENTO_POR_CANTIDAD } from "../js/utils/calculos.js";
+import { formatearPrecio } from "../js/utils/formato.js";
+
+// Beneficios del home: salen de las mismas reglas que usa el carrito.
+const beneficios = [
+  { icono: "truck", titulo: "Envío gratis", texto: `Estándar, desde ${formatearPrecio(ENVIO_GRATIS_DESDE)}` },
+  { icono: "credit-card", titulo: `${PAGOS.cuotas3.cuotas} cuotas sin interés`, texto: "Con tarjeta de crédito" },
+  { icono: "badge-percent", titulo: `${DESCUENTO_POR_CANTIDAD.porcentaje} % off llevando ${DESCUENTO_POR_CANTIDAD.minimo}`, texto: "Del mismo producto" },
+  { icono: "landmark", titulo: `${-PAGOS.transferencia.ajuste} % off por transferencia`, texto: "O con tarjeta de débito" }
+] as const;
 ---
 
 <Base titulo="Nodo">
   <!-- Hero -->
   <section class="hero">
+    <div class="hero-texto">
     <p class="hero-eyebrow">Tecnología para tu setup</p>
     <h1>Bienvenido a Nodo</h1>
     <p class="hero-bajada">
@@ -15,7 +27,24 @@ import Base from "../layouts/Base.astro";
       <a class="btn-primario" href="./pages/notebooks.html">Ver productos</a>
       <a class="btn-secundario" href="./pages/registro.html" data-hero-cuenta>Crear cuenta</a>
     </div>
+    </div>
+
+    <!-- Producto destacado: lo completa home.js con los datos de productos.json -->
+    <aside class="hero-producto" aria-label="Producto destacado" data-destacado="3" hidden></aside>
   </section>
+
+  <!-- Beneficios -->
+  <ul class="beneficios" aria-label="Beneficios de comprar en Nodo">
+    {beneficios.map((b) => (
+      <li>
+        <span class="beneficio-icono"><Icono nombre={b.icono} /></span>
+        <span>
+          <strong>{b.titulo}</strong>
+          <small>{b.texto}</small>
+        </span>
+      </li>
+    ))}
+  </ul>
 
   <!-- Categorias -->
   <h2 class="titulo-seccion">Categorías</h2>
@@ -72,6 +101,19 @@ import Base from "../layouts/Base.astro";
       </div>
     </a>
   </div>
+
+  <!-- Promoción del descuento por cantidad -->
+  <section class="banner-promo" aria-labelledby="titulo-promo">
+    <div>
+      <h2 id="titulo-promo">Llevá {DESCUENTO_POR_CANTIDAD.minimo} y pagá {DESCUENTO_POR_CANTIDAD.porcentaje} % menos</h2>
+      <p>El descuento se aplica solo en el carrito cuando sumás {DESCUENTO_POR_CANTIDAD.minimo} unidades del mismo producto.</p>
+      <a class="btn-accion btn-naranja" href="./pages/perifericos.html">Ver periféricos <Icono nombre="arrow-right" tamano={18} /></a>
+    </div>
+    <div class="banner-fotos">
+      <img src="./img/teclado-mecanico.webp" alt="" width="600" height="400" loading="lazy">
+      <img src="./img/mouse-inalambrico.webp" alt="" width="600" height="400" loading="lazy">
+    </div>
+  </section>
 
   <!-- Productos destacados de cada categoria (se cargan desde data/productos.json) -->
   <div id="destacados"></div>
