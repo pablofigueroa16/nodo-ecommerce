@@ -71,6 +71,17 @@ function crearLinkCarrito() {
   `;
 }
 
+// En celular el menú queda cerrado: este acceso al carrito, con su contador,
+// se ve siempre al lado de la hamburguesa (en computadora se oculta).
+function crearCarritoMovil() {
+  return `
+    <a class="carrito-movil" href="${rutaDePagina("carrito")}">
+      ${ICONO_CARRITO}
+      <span class="carrito-cantidad" hidden></span>
+    </a>
+  `;
+}
+
 function crearAccionesDeCuenta(usuario) {
   if (usuario) {
     return `
@@ -88,6 +99,8 @@ function crearAccionesDeCuenta(usuario) {
 function crearNavbarCompleto(usuario) {
   return `
     ${crearMarca()}
+
+    ${crearCarritoMovil()}
 
     <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Abrir menú de navegación">
     <label class="menu-boton" for="menu-toggle" aria-label="Abrir menú">
@@ -112,14 +125,24 @@ function crearNavbarCompleto(usuario) {
 }
 
 function actualizarContadorCarrito(contenedor) {
-  const contador = contenedor.querySelector(".carrito-cantidad");
   const unidades = contarUnidades();
-  contador.textContent = unidades;
-  contador.hidden = unidades === 0;
-  contenedor.querySelector(".btn-carrito").setAttribute(
-    "aria-label",
-    unidades === 0 ? "Carrito vacío" : `Carrito: ${unidades} productos`
-  );
+  contenedor.querySelectorAll(".carrito-cantidad").forEach((contador) => {
+    contador.textContent = unidades;
+    contador.hidden = unidades === 0;
+  });
+  contenedor.querySelectorAll(".btn-carrito, .carrito-movil").forEach((link) => {
+    link.setAttribute("aria-label", unidades === 0 ? "Carrito vacío" : `Carrito: ${unidades} productos`);
+  });
+}
+
+// Cierra la sesión. Se usa en el navbar y en el footer.
+export function salir() {
+  // El carrito dura lo que la sesión: al salir, se vacía.
+  vaciarCarrito();
+  cerrarSesion();
+  // Al salir se va al login (lo pide la consigna), con un aviso de que se cerró la sesión.
+  sessionStorage.setItem("nodo-sesion-cerrada", "1");
+  window.location.href = rutaDePagina("login");
 }
 
 export function renderNavbar(contenedor) {
@@ -136,14 +159,7 @@ export function renderNavbar(contenedor) {
   if (usuario) {
     // El nombre lo escribió el usuario: se inserta como texto, no como HTML.
     contenedor.querySelector(".saludo strong").textContent = usuario.nombre;
-    contenedor.querySelector(".btn-logout").addEventListener("click", () => {
-      // El carrito dura lo que la sesión: al salir, se vacía.
-      vaciarCarrito();
-      cerrarSesion();
-      // Al salir se va al login (lo pide la consigna), con un aviso de que se cerró la sesión.
-      sessionStorage.setItem("nodo-sesion-cerrada", "1");
-      window.location.href = rutaDePagina("login");
-    });
+    contenedor.querySelector(".btn-logout").addEventListener("click", salir);
   }
 
   actualizarContadorCarrito(contenedor);

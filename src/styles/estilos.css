@@ -273,6 +273,30 @@ h3 {
   font-weight: 600;
 }
 
+/* Acceso al carrito que solo se ve en celular, al lado de la hamburguesa */
+.carrito-movil {
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  color: var(--texto);
+}
+
+.carrito-movil:hover {
+  background-color: var(--fondo);
+}
+
+.carrito-movil .carrito-cantidad {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+}
+
 .carrito-cantidad {
   display: inline-grid;
   place-items: center;
@@ -1393,6 +1417,11 @@ main h1:focus {
 
   .menu-boton {
     display: flex;
+    margin-left: 8px;
+  }
+
+  .carrito-movil {
+    display: inline-flex;
   }
 
   .navbar nav,

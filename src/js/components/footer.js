@@ -1,6 +1,8 @@
 import { paginas, categorias } from "../data/paginas.js";
 import { rutaDesdeRaiz, rutaDePagina } from "../utils/rutas.js";
 import { mostrarAviso } from "./aviso.js";
+import { salir } from "./navbar.js";
+import { obtenerUsuario } from "../utils/sesion.js";
 
 // Footer maquetado con clases de Tailwind (grid, flex, colores de Nodo).
 // Se inyecta con JS en todas las páginas, igual que el navbar.
@@ -109,8 +111,20 @@ function activarNewsletter(contenedor) {
   });
 }
 
+// Con sesión iniciada no tiene sentido ofrecer "Iniciar sesión" y "Crear cuenta":
+// se muestra el carrito y el botón para salir, igual que en el navbar.
+function crearCuenta(usuario) {
+  if (usuario) {
+    return `
+      ${crearLista(paginas.filter((pagina) => pagina.tipo === "carrito"))}
+      <li><button class="${CLASE_LINK} cursor-pointer border-0 bg-transparent p-0 font-[inherit] text-sm" type="button" data-salir>Cerrar sesión</button></li>
+    `;
+  }
+  return crearLista(paginas.filter((pagina) => pagina.tipo === "cuenta" || pagina.tipo === "carrito"));
+}
+
 export function renderFooter(contenedor) {
-  const cuenta = paginas.filter((pagina) => pagina.tipo === "cuenta" || pagina.tipo === "carrito");
+  const usuario = obtenerUsuario();
   const anio = new Date().getFullYear();
 
   contenedor.className = "border-t border-borde bg-superficie px-7 pt-12 pb-6 text-sm text-texto-suave";
@@ -138,7 +152,7 @@ export function renderFooter(contenedor) {
       <div>
         <p class="${CLASE_TITULO}">Cuenta</p>
         <ul class="m-0 flex list-none flex-col gap-2 p-0">
-          ${crearLista(cuenta)}
+          ${crearCuenta(usuario)}
         </ul>
       </div>
 
@@ -161,4 +175,5 @@ export function renderFooter(contenedor) {
 
   activarNewsletter(contenedor);
   activarRedes(contenedor);
+  contenedor.querySelector("[data-salir]")?.addEventListener("click", salir);
 }
