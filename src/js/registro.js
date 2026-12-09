@@ -1,5 +1,5 @@
 import { registrarUsuario, existeUsuario, buscarPorDni } from "./utils/usuarios.js";
-import { reglas, activarValidaciones, mostrarError } from "./utils/validaciones.js";
+import { reglas, activarValidaciones, mostrarError, limpiarDni } from "./utils/validaciones.js";
 import { rutaDePagina, existePagina } from "./utils/rutas.js";
 
 const formulario = document.querySelector(".caja-form form");
@@ -35,7 +35,7 @@ formulario.addEventListener("submit", async (evento) => {
   }
 
   const email = formulario.email.value.trim().toLowerCase();
-  const dni = formulario.dni.value.trim();
+  const dni = limpiarDni(formulario.dni.value.trim());
 
   // Validaciones contra los usuarios ya registrados.
   if (existeUsuario(email)) {

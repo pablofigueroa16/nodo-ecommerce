@@ -36,9 +36,10 @@ export const reglas = {
     return "";
   },
 
+  // Acepta el DNI con o sin puntos (30.123.456 o 30123456). No puede empezar con 0.
   dni: (valor) => {
     if (!valor) return "Ingresá tu DNI.";
-    if (!/^\d{7,8}$/.test(valor)) return "El DNI tiene que tener 7 u 8 números, sin puntos.";
+    if (!/^[1-9]\d{6,7}$/.test(limpiarDni(valor))) return "El DNI tiene que tener 7 u 8 números (ej. 30123456).";
     return "";
   },
 
@@ -74,6 +75,11 @@ export const reglas = {
     return "";
   }
 };
+
+// Saca los puntos y espacios que la gente suele escribir en el DNI.
+export function limpiarDni(valor) {
+  return valor.replace(/[.\s]/g, "");
+}
 
 export function calcularEdad(nacimiento, hoy = new Date()) {
   let edad = hoy.getFullYear() - nacimiento.getFullYear();
