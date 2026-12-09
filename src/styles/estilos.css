@@ -842,6 +842,7 @@ a.tarjeta:hover .tarjeta-foto img {
 
 .item-subtotal {
   grid-area: subtotal;
+  white-space: nowrap;
   min-width: 110px;
   max-width: 170px;
   margin: 0;
@@ -850,8 +851,10 @@ a.tarjeta:hover .tarjeta-foto img {
   text-align: right;
 }
 
+/* El precio sin descuento va en su propia línea, así el "$" nunca queda
+   separado del número. */
 .item-tachado {
-  margin-right: 4px;
+  display: block;
   font-weight: 500;
   font-size: 13px;
   color: var(--texto-suave);
@@ -859,6 +862,7 @@ a.tarjeta:hover .tarjeta-foto img {
 
 .item-promo {
   margin: 4px 0 0;
+  white-space: normal;
   font-family: var(--fuente-texto);
   font-size: 12px;
   font-weight: 500;
@@ -1498,12 +1502,6 @@ main h1:focus {
 
   .item-subtotal {
     min-width: 0;
-  }
-
-  /* En celular el precio sin descuento va arriba, en su propia línea */
-  .item-tachado {
-    display: block;
-    margin-right: 0;
   }
 
   .pagina-form main {
