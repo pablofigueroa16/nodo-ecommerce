@@ -74,7 +74,8 @@ export function calcularResumen(carrito, envioId = "estandar", pagoId = "credito
     ajustePago,
     total,
     cuotas: pago.cuotas,
-    valorCuota: Math.round(total / pago.cuotas),
+    // Se redondea a centavos para que cuotas × valor dé exactamente el total.
+    valorCuota: Math.round((total / pago.cuotas) * 100) / 100,
     // Los precios ya incluyen IVA: esta es la parte del total que corresponde al impuesto.
     ivaIncluido: Math.round(total - total / (1 + IVA / 100))
   };

@@ -39,7 +39,7 @@ test("6 cuotas: 10 % de recargo y valor de cada cuota", () => {
   const r = calcularResumen(carrito, "express", "cuotas6");
   assert.equal(r.ajustePago, 23660);
   assert.equal(r.total, 260260);
-  assert.equal(r.valorCuota, 43377);
+  assert.equal(r.valorCuota, 43376.67);
 });
 
 test("IVA incluido (21 %)", () => {
