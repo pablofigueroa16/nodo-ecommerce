@@ -94,6 +94,7 @@ nodo-ecommerce/
 │   │   └── productos.json  Catálogo de productos (fuente de datos del fetch)
 │   └── img/                Logo (SVG) y fotos de productos (WebP, Unsplash)
 ├── src/
+│   ├── components/         Piezas fijas de Astro: Icono, Migas (migas de pan) y PanelMarca
 │   ├── layouts/
 │   │   └── Base.astro      <head>, navbar, main y footer comunes a todas las páginas
 │   ├── pages/
@@ -257,9 +258,11 @@ cantidad, el envío o el medio de pago:
 | Cuotas | total ÷ cantidad de cuotas, con centavos para que la suma dé exacto el total |
 | IVA incluido | total − total ÷ 1,21 |
 
-El envío y el medio de pago elegidos se guardan en `sessionStorage`
-(`nodo-checkout`). Al cambiarlos se redibujan solo las cifras, así el foco no
-se pierde. Al finalizar la compra, el mensaje muestra el total y la forma de
+El envío y el medio de pago se eligen con tarjetas (cada una es un `label`
+con un radio adentro, así funcionan con mouse, con las flechas del teclado y
+con lector de pantalla). La elección se guarda en `sessionStorage`
+(`nodo-checkout`). Al cambiarla se redibujan solo las cifras, así el foco no
+se pierde. En celular, el total y "Finalizar compra" quedan fijos abajo. Al finalizar la compra, el mensaje muestra el total y la forma de
 pago.
 
 Las reglas tienen pruebas automáticas en `tests/calculos.test.js`:
@@ -298,6 +301,29 @@ Los usuarios registrados se guardan en `localStorage` (clave `nodo-usuarios`).
 La contraseña no se guarda en texto: se guarda su hash SHA-256
 (`crypto.subtle`) y el login compara el hash de lo que se escribe. Al ingresar,
 el usuario logueado pasa a `sessionStorage` (clave `nodo-usuario`).
+
+### Rediseño final
+
+Con los requisitos completos, se diseñó una versión mejorada en Figma (design
+system y pantallas de escritorio y celular) y se llevó al sitio:
+
+- **Barra de promociones** arriba de todo, con los valores que salen de
+  `calculos.js` (si cambia una regla del carrito, cambia el texto).
+- **Home:** producto destacado en el hero, barra de beneficios (envío gratis,
+  cuotas, 10 % off llevando 3, 5 % off por transferencia) y banner del
+  descuento por cantidad.
+- **Cards:** valor de las 3 cuotas sin interés y chip de "Envío gratis" en los
+  productos que llegan solos al mínimo.
+- **Categorías:** migas de pan, cantidad de productos y orden por precio o
+  nombre (se ordena una copia, así "Destacados" vuelve al orden original).
+- **Carrito:** envío y pago como tarjetas elegibles en lugar de desplegables, y
+  total fijo abajo en celular.
+- **Login y registro:** panel azul con los beneficios al lado del formulario
+  (en celular se oculta).
+- **Footer oscuro** en los dos temas: redefine las variables de color dentro
+  del footer y las clases de Tailwind lo siguen solas.
+
+Revisado de nuevo con axe-core en las 10 páginas y los dos temas: 0 errores.
 
 ## Historial de entregas
 

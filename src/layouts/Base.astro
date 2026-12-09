@@ -49,11 +49,11 @@ const raiz = !conBase && Astro.url.pathname.includes("/pages/") ? "../" : "./";
 <body class={claseBody}>
 
   <!-- Barra de promociones: los valores salen de las reglas del carrito (calculos.js) -->
-  <p class="barra-promo">
+  <aside class="barra-promo" aria-label="Promociones">
     Envío gratis desde {formatearPrecio(ENVIO_GRATIS_DESDE)}
     <span class="barra-promo-extra"><span aria-hidden="true">·</span> {PAGOS.cuotas3.cuotas} cuotas sin interés</span>
     <span class="barra-promo-extra"><span aria-hidden="true">·</span> {DESCUENTO_POR_CANTIDAD.porcentaje} % off llevando {DESCUENTO_POR_CANTIDAD.minimo} unidades</span>
-  </p>
+  </aside>
 
   <!-- Navbar: lo arma src/js/components/navbar.js -->
   <header class="navbar" data-variante={navbar === "simple" ? "simple" : undefined}></header>
