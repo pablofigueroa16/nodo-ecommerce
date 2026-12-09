@@ -19,6 +19,24 @@ function redondearCuota(precio, cuotas) {
   return Math.round((precio / cuotas) * 100) / 100;
 }
 
+// ===== Ver más / ver menos de la descripción =====
+function activarVerMas(card) {
+  const descripcion = card.querySelector(".producto-desc");
+  const boton = card.querySelector(".btn-ver-mas");
+
+  boton.addEventListener("click", () => {
+    const abierta = descripcion.classList.toggle("producto-desc-abierta");
+    boton.setAttribute("aria-expanded", String(abierta));
+    boton.textContent = abierta ? "Ver menos" : "Ver más";
+  });
+
+  new ResizeObserver(() => {
+    if (!descripcion.classList.contains("producto-desc-abierta")) {
+      boton.hidden = descripcion.scrollHeight <= descripcion.clientHeight + 1;
+    }
+  }).observe(descripcion);
+}
+
 export function crearCard(producto, { nivelTitulo = 3 } = {}) {
   const card = document.createElement("article");
   card.className = "producto";
@@ -30,7 +48,8 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
     <div class="producto-cuerpo">
       <p class="producto-specs">${producto.specs}</p>
       <h${nivelTitulo} class="producto-nombre">${producto.nombre}</h${nivelTitulo}>
-      <p class="producto-desc">${producto.descripcion}</p>
+      <p class="producto-desc" id="desc-producto-${producto.id}">${producto.descripcion}</p>
+      <button class="btn-ver-mas" type="button" aria-expanded="false" aria-controls="desc-producto-${producto.id}" hidden>Ver más</button>
       <div class="producto-pie">
         <div class="producto-precios">
           <span class="precio">${formatearPrecio(producto.precio)}</span>
@@ -91,6 +110,7 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
     actualizarContador();
   });
 
+  activarVerMas(card);
   actualizarContador();
   return card;
 }

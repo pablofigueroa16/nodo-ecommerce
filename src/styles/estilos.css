@@ -871,18 +871,52 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .producto-desc {
-  margin: 0 0 16px;
+  display: -webkit-box;
+  margin: 0 0 12px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   font-size: 14px;
   line-height: 1.55;
   color: var(--texto-suave);
 }
 
 .seccion-categoria .producto-desc {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+}
+
+.producto-desc.producto-desc-abierta {
+  display: block;
+  overflow: visible;
+}
+
+.btn-ver-mas {
+  align-self: flex-start;
+  margin: -8px 0 12px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--acento-texto);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-ver-mas:hover {
+  text-decoration: underline;
+}
+
+.btn-ver-mas:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--anillo-foco);
+}
+
+.btn-ver-mas[hidden] {
+  display: none;
 }
 
 .producto-pie {

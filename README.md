@@ -314,6 +314,9 @@ system y pantallas de escritorio y celular) y se llevó al sitio:
   descuento por cantidad.
 - **Cards:** valor de las 3 cuotas sin interés y chip de "Envío gratis" en los
   productos que llegan solos al mínimo.
+  La descripción se muestra recortada y el botón "Ver más" / "Ver menos" la
+  abre o la cierra (con `aria-expanded`). El botón aparece solo si el texto no
+  entra completo.
 - **Categorías:** migas de pan, cantidad de productos y orden por precio o
   nombre (se ordena una copia, así "Destacados" vuelve al orden original).
 - **Carrito:** envío y pago como tarjetas elegibles en lugar de desplegables, y
