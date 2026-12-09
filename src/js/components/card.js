@@ -1,4 +1,5 @@
 import { rutaDesdeRaiz, rutaDePagina, paginaActual } from "../utils/rutas.js";
+import { PAGOS, ENVIO_GRATIS_DESDE } from "../utils/calculos.js";
 import { haySesion } from "../utils/sesion.js";
 import { formatearPrecio } from "../utils/formato.js";
 import { agregarAlCarrito, guardarPendiente, CANTIDAD_MINIMA, CANTIDAD_MAXIMA } from "../utils/carrito.js";
@@ -17,6 +18,11 @@ export function avisarAgregado(producto, cantidad, enCarrito) {
 
 // nivelTitulo: en una categoría las cards van debajo del h1, así que su título
 // es h2; en el home van debajo del h2 de cada sección, así que es h3.
+// Valor de cada cuota, con centavos (igual que en el carrito).
+function redondearCuota(precio, cuotas) {
+  return Math.round((precio / cuotas) * 100) / 100;
+}
+
 export function crearCard(producto, { nivelTitulo = 3 } = {}) {
   const card = document.createElement("article");
   card.className = "producto";
@@ -30,7 +36,11 @@ export function crearCard(producto, { nivelTitulo = 3 } = {}) {
       <h${nivelTitulo} class="producto-nombre">${producto.nombre}</h${nivelTitulo}>
       <p class="producto-desc">${producto.descripcion}</p>
       <div class="producto-pie">
-        <span class="precio">${formatearPrecio(producto.precio)}</span>
+        <div class="producto-precios">
+          <span class="precio">${formatearPrecio(producto.precio)}</span>
+          <p class="producto-cuotas">${PAGOS.cuotas3.cuotas} cuotas sin interés de ${formatearPrecio(redondearCuota(producto.precio, PAGOS.cuotas3.cuotas))}</p>
+          ${producto.precio >= ENVIO_GRATIS_DESDE ? '<p class="chip chip-exito">Envío gratis</p>' : ""}
+        </div>
         <div class="producto-compra">
           <div class="contador">
             <button class="contador-btn" type="button" data-accion="restar" aria-label="Restar uno">−</button>

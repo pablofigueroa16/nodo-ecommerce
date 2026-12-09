@@ -33,6 +33,7 @@
   --borde-hover: #c9d0de;
   --error: #c62828;
   --exito: #1b7f3b;
+  --exito-suave: #e7f5ec;
   --error-foco: rgba(198, 40, 40, 0.16);
 
   /* ===== Tipografia ===== */
@@ -84,6 +85,7 @@
   --borde-hover: #38425c;
   --error: #ff7b7b;
   --exito: #4ade80;
+  --exito-suave: rgba(74, 222, 128, 0.12);
   --error-foco: rgba(255, 123, 123, 0.2);
 
   --sombra-sm: 0 6px 24px rgba(0, 0, 0, 0.35);
@@ -719,9 +721,40 @@ a.tarjeta:hover .tarjeta-foto img {
   text-align: center;
 }
 
+.producto-precios {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.producto-cuotas {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--exito);
+}
+
+/* Etiqueta chica (envío gratis, descuentos) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 3px 10px;
+  border-radius: var(--radio-pildora);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip-exito {
+  background-color: var(--exito-suave);
+  color: var(--exito);
+}
+
 .precio {
   font-family: var(--fuente-titulos);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--secundario-oscuro);
@@ -732,8 +765,8 @@ a.tarjeta:hover .tarjeta-foto img {
   padding: 9px 18px;
   border: 1px solid var(--acento);
   border-radius: var(--radio-pildora);
-  background-color: transparent;
-  color: var(--acento-texto);
+  background-color: var(--acento);
+  color: var(--texto-invertido);
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -742,8 +775,8 @@ a.tarjeta:hover .tarjeta-foto img {
 }
 
 .btn-agregar:hover {
-  background-color: var(--acento);
-  color: var(--texto-invertido);
+  background-color: var(--acento-oscuro);
+  border-color: var(--acento-oscuro);
 }
 
 /* ===== Secciones de productos (home) ===== */
